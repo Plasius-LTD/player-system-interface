@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 ## Unreleased
 
 - **Added**
+  - (placeholder)
+
+- **Changed**
+  - (placeholder)
+
+- **Fixed**
+  - (placeholder)
+
+- **Security**
+  - (placeholder)
+
+## [1.1.0] - 2026-12-22
+
+- **Added**
   - Add a default-off companion presentation snapshot with validated accessible theme tokens, a four-pane toolkit, and shared voice, preview, critical-caption and feedback states (#69).
 
 - **Changed**
@@ -301,3 +315,4 @@ All notable changes to this project will be documented in this file.
 [1.0.10]: https://github.com/Plasius-LTD/player-system-interface/releases/tag/v1.0.10
 [1.0.11]: https://github.com/Plasius-LTD/player-system-interface/releases/tag/v1.0.11
 [1.0.12]: https://github.com/Plasius-LTD/player-system-interface/releases/tag/v1.0.12
+[1.1.0]: https://github.com/Plasius-LTD/player-system-interface/releases/tag/v1.1.0
