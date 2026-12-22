@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 ## Unreleased
 
 - **Added**
-  - (placeholder)
+  - Add a default-off companion presentation snapshot with validated accessible theme tokens, a four-pane toolkit, and shared voice, preview, critical-caption and feedback states (#69).
 
 - **Changed**
   - (placeholder)

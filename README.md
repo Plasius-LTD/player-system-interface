@@ -33,6 +33,17 @@ npm install @plasius/player-system-interface
 
 It does not own gameplay orchestration or world authority.
 
+### Companion surfaces
+
+`createCompanionPresentation()` projects Guide, Quests, Tools and Spellbook
+into the same model for an in-world surface or a semantic HUD. Pass the host's
+explicit rollout decision, its available action IDs, a current preview, and
+the game receipt or voice state. Missing or false admission returns `null`.
+Theme overrides are data only; invalid tokens or insufficient text contrast
+use the standard folio. See the
+[companion presentation ADR](docs/adrs/adr-0006-companion-presentation.md)
+for the renderer handoff and host responsibilities.
+
 ## Demo
 
 ```bash
