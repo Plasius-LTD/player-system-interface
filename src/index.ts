@@ -1,3 +1,5 @@
+export * from "./companion.js";
+
 export interface PackageDescriptor {
   readonly packageName: string;
   readonly featureFlagId: string;
