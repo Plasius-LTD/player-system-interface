@@ -6,4 +6,5 @@
 - [ADR-0004: Project Harmony Namespace Cutover](./adr-0004-harmony-namespace-cutover.md)
 - [ADR-0005: Hosted OIDC Package Publication](./adr-0005-hosted-oidc-package-publication.md)
 - [ADR-0006: Shared Companion Presentation](./adr-0006-companion-presentation.md)
+- [ADR-0007: Optional Measured Speech-Bubble Layout](./adr-0007-measured-speech-bubbles.md)
 - [ADR Template](./adr-template.md)

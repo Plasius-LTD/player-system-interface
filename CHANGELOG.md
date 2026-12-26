@@ -5,7 +5,9 @@ All notable changes to this project will be documented in this file.
 ## Unreleased
 
 - **Added**
-  - (placeholder)
+  - Add optional renderer-independent measured speech-bubble wrapping and tight
+    body/tail geometry, bounded captured policy, native grapheme boundaries and
+    fixed failures; keep root panel/companion APIs unchanged (#73).
 
 - **Changed**
   - (placeholder)

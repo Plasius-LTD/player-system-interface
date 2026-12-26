@@ -16,7 +16,11 @@
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./speech-bubbles": {
+      "import": { "types": "./dist/speech-bubbles.d.ts", "default": "./dist/speech-bubbles.js" },
+      "require": { "types": "./dist/speech-bubbles.d.cts", "default": "./dist/speech-bubbles.cjs" }
+    }
   },
   "scripts": {
     "build": "tsup",
