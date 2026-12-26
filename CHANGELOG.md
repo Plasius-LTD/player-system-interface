@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+- Document independently verified1.3.0 playback-caption artifacts, installed/native synthetic/original conformance and the separate host/audio qualification boundary.
+
 - **Added**
   - (placeholder)
 

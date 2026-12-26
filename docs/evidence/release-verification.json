@@ -1,0 +1,211 @@
+{
+  "package": "@plasius/player-system-interface",
+  "version": "1.3.0",
+  "source": "9ccf563040ee053143cc33c8dcbb94e3c8707c1b",
+  "mainCi": 51934234838,
+  "publishRun": 51934323708,
+  "productionDeploymentIds": [
+    8860285744
+  ],
+  "artifacts": [
+    {
+      "id": 17906214182,
+      "name": "plasius-player-system-interface-1.3.0.tgz",
+      "digest": "sha256:6419a62f302de343131876c3de902d656555c176173039e32eb798766a94506f"
+    },
+    {
+      "id": 17907300395,
+      "name": "sbom.cdx.json",
+      "digest": "sha256:b02f1e46970f0038711b0ee2536613c9757c7c86ae4614afc5ca201104e0d2ef"
+    }
+  ],
+  "archiveSha256": "6419a62f302de343131876c3de902d656555c176173039e32eb798766a94506f",
+  "packedFiles": 21,
+  "registryBytesMatchPipeline": true,
+  "integrity": "sha512-TkwvyL9/QRuTxGIdPrWDk91UWDbNYr8lp8jHZqmn2aUYipm72TXmlxjYD1WVIiu7YgqG5ksWV1ufcHVyJxa6YA==",
+  "sbomComponents": 0,
+  "signedSourceWorkflowProvenance": "passed by npm audit signatures plus decoded source/ref/subject checks",
+  "consumers": {
+    "archive": {
+      "cases": 10,
+      "installedBytesMatchArchive": true,
+      "strictEsmCjsTypes": "passed",
+      "auditVulnerabilities": 0,
+      "chromium": {
+        "browser": "Chromium",
+        "checks": [
+          "pending synthesis is hidden",
+          "leading silence stays hidden",
+          "first word starts at cue",
+          "old words leave the two-second window",
+          "post-playback words expire independently",
+          "last word disappears at exact tail",
+          "late callbacks cannot resurrect words",
+          "estimated timing preserves graphemes",
+          "cancellation clears text",
+          "transcript is visible briefly",
+          "transcript expires",
+          "premature completion stays hidden",
+          "delayed progress cannot resurrect expired words",
+          "equal stale progress cannot reset caption time",
+          "completion preserves corrected progress and expiry",
+          "fractional native buffer duration is accepted",
+          "fractional duration tail expires exactly",
+          "async clock fault is fixed and contained",
+          "clock fault clears retained text",
+          "disposal releases presentation"
+        ],
+        "passed": 20,
+        "entryBytes": 12085,
+        "externalRequests": 0,
+        "unhandledErrors": 0,
+        "nativeOfflineAudio": true,
+        "syntheticTiming": true,
+        "physicalSpeechAlignmentQualified": false,
+        "fixtureOnly": true
+      },
+      "webkit": {
+        "browser": "WebKit",
+        "checks": [
+          "pending synthesis is hidden",
+          "leading silence stays hidden",
+          "first word starts at cue",
+          "old words leave the two-second window",
+          "post-playback words expire independently",
+          "last word disappears at exact tail",
+          "late callbacks cannot resurrect words",
+          "estimated timing preserves graphemes",
+          "cancellation clears text",
+          "transcript is visible briefly",
+          "transcript expires",
+          "premature completion stays hidden",
+          "delayed progress cannot resurrect expired words",
+          "equal stale progress cannot reset caption time",
+          "completion preserves corrected progress and expiry",
+          "fractional native buffer duration is accepted",
+          "fractional duration tail expires exactly",
+          "async clock fault is fixed and contained",
+          "clock fault clears retained text",
+          "disposal releases presentation"
+        ],
+        "passed": 20,
+        "entryBytes": 12085,
+        "externalRequests": 0,
+        "unhandledErrors": 0,
+        "nativeOfflineAudio": true,
+        "syntheticTiming": true,
+        "physicalSpeechAlignmentQualified": false,
+        "fixtureOnly": true
+      }
+    },
+    "registry": {
+      "cases": 10,
+      "installedBytesMatchArchive": true,
+      "strictEsmCjsTypes": "passed",
+      "auditVulnerabilities": 0,
+      "chromium": {
+        "browser": "Chromium",
+        "checks": [
+          "pending synthesis is hidden",
+          "leading silence stays hidden",
+          "first word starts at cue",
+          "old words leave the two-second window",
+          "post-playback words expire independently",
+          "last word disappears at exact tail",
+          "late callbacks cannot resurrect words",
+          "estimated timing preserves graphemes",
+          "cancellation clears text",
+          "transcript is visible briefly",
+          "transcript expires",
+          "premature completion stays hidden",
+          "delayed progress cannot resurrect expired words",
+          "equal stale progress cannot reset caption time",
+          "completion preserves corrected progress and expiry",
+          "fractional native buffer duration is accepted",
+          "fractional duration tail expires exactly",
+          "async clock fault is fixed and contained",
+          "clock fault clears retained text",
+          "disposal releases presentation"
+        ],
+        "passed": 20,
+        "entryBytes": 12085,
+        "externalRequests": 0,
+        "unhandledErrors": 0,
+        "nativeOfflineAudio": true,
+        "syntheticTiming": true,
+        "physicalSpeechAlignmentQualified": false,
+        "fixtureOnly": true
+      },
+      "webkit": {
+        "browser": "WebKit",
+        "checks": [
+          "pending synthesis is hidden",
+          "leading silence stays hidden",
+          "first word starts at cue",
+          "old words leave the two-second window",
+          "post-playback words expire independently",
+          "last word disappears at exact tail",
+          "late callbacks cannot resurrect words",
+          "estimated timing preserves graphemes",
+          "cancellation clears text",
+          "transcript is visible briefly",
+          "transcript expires",
+          "premature completion stays hidden",
+          "delayed progress cannot resurrect expired words",
+          "equal stale progress cannot reset caption time",
+          "completion preserves corrected progress and expiry",
+          "fractional native buffer duration is accepted",
+          "fractional duration tail expires exactly",
+          "async clock fault is fixed and contained",
+          "clock fault clears retained text",
+          "disposal releases presentation"
+        ],
+        "passed": 20,
+        "entryBytes": 12085,
+        "externalRequests": 0,
+        "unhandledErrors": 0,
+        "nativeOfflineAudio": true,
+        "syntheticTiming": true,
+        "physicalSpeechAlignmentQualified": false,
+        "fixtureOnly": true
+      }
+    }
+  },
+  "adopted": false,
+  "liveGameAdmitted": false,
+  "tagDereferencesReleaseSource": true,
+  "originalConformance": {
+    "archive": {
+      "capturedOriginalCompared": true,
+      "publishedArtifactCompared": true,
+      "adopted": false,
+      "validUntimedDomain": "bounded text; monotonic clock; no reuse of expired concurrent speaker slots; explicit new resource/clock hardening tested separately",
+      "counts": {
+        "ESM": {
+          "untimedTraces": 114,
+          "comparedSnapshots": 798
+        },
+        "CJS": {
+          "untimedTraces": 114,
+          "comparedSnapshots": 798
+        }
+      }
+    },
+    "registry": {
+      "capturedOriginalCompared": true,
+      "publishedArtifactCompared": true,
+      "adopted": false,
+      "validUntimedDomain": "bounded text; monotonic clock; no reuse of expired concurrent speaker slots; explicit new resource/clock hardening tested separately",
+      "counts": {
+        "ESM": {
+          "untimedTraces": 114,
+          "comparedSnapshots": 798
+        },
+        "CJS": {
+          "untimedTraces": 114,
+          "comparedSnapshots": 798
+        }
+      }
+    }
+  }
+}

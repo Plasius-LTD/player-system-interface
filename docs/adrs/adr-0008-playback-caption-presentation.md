@@ -1,6 +1,6 @@
 # ADR0008: Playback-timed caption presentation
 
-Status: accepted for implementation; publication/adoption pending.
+Status: accepted; published/qualified in1.3.0, host adoption/timing remains separate.
 Task77 / package Story2661 / speech Story2644 / Feature2637 / Epic2636.
 The consuming host inherits disabled hearthward.family-playtest.enabled and
 its speech/play capabilities. This neutral library grants no access.
@@ -41,3 +41,17 @@ precede source/main CI and normal main/cd.yml/production OIDC. Exact registry/
 artifacts/signatures/provenance/consumers precede adoption. Preserve companion69,
 readiness36/58 and historical evidence70; do not claim their scope. No alternate
 publisher, stage/token, runner/settings/gate bypass or hosted rollout.
+
+## Verified release
+Corrected sourcePR78/head67d1b60 passed sourceCI51933074134/patch and automated
+review with no findings; normal merge5740dc58/mainCI51933622222 passed. Four
+review findings were reproduced before fixes with retained regressions. Normal
+minorprepare51933786226/metadataPR79 produced1.3.0 at9ccf5630; exact-main
+CI51934234838 and owning productionCD51934323708 passed. The workflow awaited
+its ordinary metadata PR merge; after actual green checks it was normally merged
+without bypass, and the original workflow continued. No alternate publication.
+
+Archive/SBOM/registry bytes/source/integrity/signed provenance/signatures and
+fresh installed ESM/CJS/types/native synthetic/original traces pass; see sanitized
+evidence. No provider/UI/permission/feature rollout or physical phone/acoustic
+qualification is implied. Preserve separate companion/readiness/historical owners.

@@ -64,3 +64,16 @@ The final estimated cue endpoint equals the supplied duration exactly, avoiding
 floating rounding above valid fractional native-buffer durations. A failed-first
 regression spans21 frame/rate combinations; the installed/native fixtures use
 48007 real rendered frames at48000Hz. Earlier timing/resource cases are retained.
+
+## Qualified1.3.0
+Exact-mainCI51934234838/productionCD51934323708 succeeded at9ccf5630.
+21-file archive6419a62f302de343131876c3de902d656555c176173039e32eb798766a94506f
+and dependency-free SBOM independently digest/source checked; anonymous registry
+bytes/SHA512/tag/source-workflow SLSA provenance,2signatures/2attestations pass.
+Fresh archive+registry each10 actual ESM/CJS cases, strict no-ambient types and
+audit0; Chromium/WebKit each20 native synthetic checks per install,0external.
+114 original valid untimed traces/798snapshots per format match in each install.
+The domain excludes expired concurrent-slot reuse and premature completion without
+start; new resource/clock/event hardening is tested separately. No acoustic or
+physical microphone/phone qualification; host wiring/admission remain separate.
+See ../evidence/release-verification.json.

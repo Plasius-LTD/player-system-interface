@@ -44,3 +44,13 @@ The final estimated cue endpoint equals the supplied duration exactly, avoiding
 floating rounding above valid fractional native-buffer durations. A failed-first
 regression spans21 frame/rate combinations; the installed/native fixtures use
 48007 real rendered frames at48000Hz. Earlier timing/resource cases are retained.
+
+## Release outcome
+127 full source tests; changed runtime80/80lines,44/44functions,211/212branches;
+whole96.91%lines. Required source/main CI and approved owning1.3.0 production
+CD succeeded. Sealed archive/registry/source/SBOM/integrity/provenance/signature
+checks,10 installed ESM/CJS/type cases and20 native synthetic checks per browser
+per archive/registry installation pass. Actual published modules independently
+match114 original untimed traces/798 snapshots per format in each install.
+Source unit/browser tests retain every reviewed timing/capacity/fractional case.
+This is presentation qualification only; see ../evidence/release-verification.json.

@@ -260,12 +260,12 @@ independent installed ESM/CJS/types/browser results are recorded in
 No physical mobile audio or complete hosted-game qualification is implied.
 
 
-## Speech caption presentation (unreleased source)
+## Speech caption presentation (1.3.0)
 
 The optional `@plasius/player-system-interface/speech-captions` entry implements
 bounded renderer-independent visibility and expiry beside speech-bubble layout.
-It is pending reviewed owning CI/CD/registry qualification; use no source or
-candidate alias. Audio adapters supply actual graph events and progress; hosts
+Version1.3.0 is published and independently qualified. Use released artifacts,
+never source or candidate aliases. Audio adapters supply actual graph events and progress; hosts
 supply approved text, world anchors, accessible full history and lifecycle.
 
 Create a timeline with explicit speaker/text/name/cue/lifetime/tail budgets and
@@ -281,3 +281,19 @@ bounded. No media, DOM, React, timer, provider, network, storage, logging or
 authorization is introduced. See [the contract](docs/design/speech-caption-presentation.md),
 [ADR0008](docs/adrs/adr-0008-playback-caption-presentation.md) and
 [qualification](docs/tdrs/0004-speech-caption-qualification.md).
+
+The owning production [CD51934323708](https://github.com/Plasius-LTD/player-system-interface/actions/runs/51934323708)
+and exact-main CI51934234838 succeeded at9ccf5630. The21-file registry archive
+matches sealed bytes/SHA512/signed source-workflow provenance. Fresh archive and
+registry each pass10 ESM/CJS consumers, strict no-DOM/no-Node-ambient .mts/.cts,
+audit0 and20 native synthetic checks per Chromium/WebKit.2 registry signatures/
+2 attestations verify.114 captured original untimed traces/798 snapshots per
+format match in each install within the explicit comparison domain.
+See [sanitized release evidence](docs/evidence/release-verification.json).
+
+127 source tests pass; changed module80/80lines,44/44functions,211/212branches;
+whole96.91%lines. Review-derived stale-progress/completion/capacity/fractional-
+duration regressions failed first. No gate was lowered. These checks qualify
+presentation, not physical microphone, acoustic alignment, iPhone, media-provider
+or hosted-game/cost admission. Host timing/approved text/lifetime wiring and
+separate companion/readiness/historical work remain their owners' responsibility.
