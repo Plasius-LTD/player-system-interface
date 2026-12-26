@@ -26,6 +26,16 @@
         "types": "./dist/speech-bubbles.d.cts",
         "default": "./dist/speech-bubbles.cjs"
       }
+    },
+    "./speech-captions": {
+      "import": {
+        "types": "./dist/speech-captions.d.ts",
+        "default": "./dist/speech-captions.js"
+      },
+      "require": {
+        "types": "./dist/speech-captions.d.cts",
+        "default": "./dist/speech-captions.cjs"
+      }
     }
   },
   "scripts": {

@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+- Add optional bounded speech-caption presentation with explicit playback/cue
+  timing, rolling word expiry, concurrent speakers and transient notices; keep
+  media execution and host authority separate.
+
 - Document the verified1.2.0 public release, signed source provenance, exact archive/registry bytes and independent ESM/CJS/type/native-browser qualification.
 
 - **Added**
