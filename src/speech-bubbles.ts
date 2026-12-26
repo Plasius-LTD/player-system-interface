@@ -106,7 +106,7 @@ export function createSpeechBubbleLayout(input: SpeechBubblePolicy): SpeechBubbl
         line += segment;
       }
     }
-    if (line || !lines.length) append(line);
+    append(line);
     const widths = lines.map(value => {
       const width = measure(value);
       if (width > policy.maxContentWidth) throw new SpeechBubbleMeasurementError();
