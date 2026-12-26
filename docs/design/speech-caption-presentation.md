@@ -41,3 +41,12 @@ be asynchronous. Invalid/backward/thrown/native-Promise faults clear state with
 fixed SpeechCaptionClockError. Late callbacks after disposal are inert. No raw
 text or producer errors enter logs/telemetry. Full conversation history and
 screen-reader announcements are independently owned by the admitted host.
+
+Completion before a start callback leaves pending text hidden; only an actual
+start or explicit failed/muted fallback can reveal prepared speech. The
+premature-completion regression failed before its guard was added.
+
+Progress positions are compared against the current extrapolated unit-rate
+position, including time since the prior callback. Delayed/equal-position
+callbacks cannot move visible time backward or resurrect expired words. A
+review-derived regression failed first, with and without an intervening read.

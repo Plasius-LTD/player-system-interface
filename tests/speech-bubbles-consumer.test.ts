@@ -34,7 +34,7 @@ it("qualifies actual installed ESM/CJS bubble/caption bytes, neutral consumers a
     const captions = readFileSync(join(scratch, "node_modules/@plasius/player-system-interface/dist/speech-captions.js"), "utf8");
     expect(captions).not.toMatch(/\b(?:import|require)\s*\(/u);expect(captions).not.toMatch(/\bfrom\s*["']/u);
     const output = run(process.execPath, ["--test", "--test-reporter=tap", "consumer.test.mjs", "consumer.test.cjs", "caption-consumer.mjs", "caption-consumer.cjs"]);
-    expect(output).toMatch(/# pass 22\b/u);expect(output).toMatch(/# fail 0\b/u);
+    expect(output).toMatch(/# pass 24\b/u);expect(output).toMatch(/# fail 0\b/u);
     const typeSource = 'import {createSpeechBubbleLayout,type SpeechBubblePolicy} from "@plasius/player-system-interface/speech-bubbles";declare const policy:SpeechBubblePolicy;const lines:readonly string[]=createSpeechBubbleLayout(policy)("hi",0,text=>text.length).lines;\n// @ts-expect-error readonly output\nlines.push("changed");\n// @ts-expect-error incomplete policy\ncreateSpeechBubbleLayout({maxLines:3});\n';
     for (const extension of ["mts", "cts"]) writeFileSync(join(scratch, "consumer." + extension), typeSource);
     for (const extension of ["mts", "cts"]) copyFileSync(join(root, "fixtures/speech-captions/consumer.mts"), join(scratch, "captions." + extension));

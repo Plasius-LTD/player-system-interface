@@ -21,3 +21,12 @@ record domain/resource-hardening differences rather than overwrite its baseline.
 All changed runtime in combined LCOV>=80%, unchanged tests/thresholds/CI/CD and
 README/Unreleased/ADR/design evidence are required. Qualified registry artifacts/
 signed source provenance precede any private adapter or hosted consumption.
+
+Completion before a start callback leaves pending text hidden; only an actual
+start or explicit failed/muted fallback can reveal prepared speech. The
+premature-completion regression failed before its guard was added.
+
+Progress positions are compared against the current extrapolated unit-rate
+position, including time since the prior callback. Delayed/equal-position
+callbacks cannot move visible time backward or resurrect expired words. A
+review-derived regression failed first, with and without an intervening read.
