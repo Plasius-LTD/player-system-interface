@@ -1,6 +1,6 @@
 {
   "name": "@plasius/player-system-interface",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "World-space Player System overlays, focus panes, and target-surface contracts for Plasius game experiences",
   "type": "module",
   "sideEffects": false,
@@ -18,8 +18,14 @@
     },
     "./package.json": "./package.json",
     "./speech-bubbles": {
-      "import": { "types": "./dist/speech-bubbles.d.ts", "default": "./dist/speech-bubbles.js" },
-      "require": { "types": "./dist/speech-bubbles.d.cts", "default": "./dist/speech-bubbles.cjs" }
+      "import": {
+        "types": "./dist/speech-bubbles.d.ts",
+        "default": "./dist/speech-bubbles.js"
+      },
+      "require": {
+        "types": "./dist/speech-bubbles.d.cts",
+        "default": "./dist/speech-bubbles.cjs"
+      }
     }
   },
   "scripts": {
