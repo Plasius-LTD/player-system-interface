@@ -44,11 +44,11 @@ use the standard folio. See the
 [companion presentation ADR](docs/adrs/adr-0006-companion-presentation.md)
 for the renderer handoff and host responsibilities.
 
-### Measured speech bubbles (unreleased source)
+### Measured speech bubbles (since1.2.0)
 
 The optional `speech-bubbles` entry adds actual bounded text wrapping and tight
-rounded-body/tail geometry. It is source work pending an approved release and
-registry qualification; version1.1.0 does not expose this entry yet.
+rounded-body/tail geometry. Version1.2.0 is published and independently
+qualified through its approved production CD and actual registry consumers.
 
 ```ts
 import { createSpeechBubbleLayout, type SpeechBubbleMeasure } from
@@ -253,3 +253,8 @@ npm 11.6.2 client. It is token-free and proceeds only while the prepared SHA
 is the exact `main` head after successful push-triggered CI. Do not dispatch CD
 until the npm trusted-publisher binding is verified.
 <!-- END PLASIUS RELEASE INTEGRITY -->
+
+Verified1.2.0 source, production CD, sealed/registry byte identity, provenance and
+independent installed ESM/CJS/types/browser results are recorded in
+[release evidence](docs/design/measured-speech-bubbles.md#verified120-release-26-december-2026).
+No physical mobile audio or complete hosted-game qualification is implied.
