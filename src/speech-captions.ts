@@ -111,7 +111,7 @@ export function createSpeechCaptionTimeline(input:SpeechCaptionPolicy,clock:()=>
       row.phase=event==='failed'?'failed':'ended';row.expires=event==='failed'?at+p.tailMs:Math.min(row.expires,at+p.tailMs);
       if(event==='ended'&&row.timing.duration!==null){const end=Math.min(at,row.positionAt+row.timing.duration-row.position);row.position=row.timing.duration;row.positionAt=end;row.expires=Math.min(row.expires,end+p.tailMs);}return true;
     },
-    advance(id,positionMs){token(id);if(!finite(positionMs,0,p.maxPlaybackMs))return invalid();if(disposed)return false;const at=now();prune(at);const row=find(id);if(!row||row.phase!=='playing'||positionMs<row.position+Math.max(0,at-row.positionAt))return false;row.position=positionMs;row.positionAt=at;return true;},
+    advance(id,positionMs){token(id);if(!finite(positionMs,0,p.maxPlaybackMs))return invalid();if(disposed)return false;const at=now();prune(at);const row=find(id);if(!row||row.phase!=='playing'||positionMs<row.position+Math.max(0,at-row.positionAt))return false;row.position=positionMs;row.positionAt=at;row.expires=Math.min(row.expires,at+(row.timing.cues?.at(-1)?.endMs??row.timing.duration??p.maxPlaybackMs)-positionMs+p.tailMs);return true;},
     all(){if(disposed)return Object.freeze([]);const at=now();prune(at);return visible(at);},
     pending(){if(disposed)return false;const at=now();prune(at);return [...entries.values()].some(row=>row.phase==='pending');},
     transcript(text){if(disposed||typeof text!=='string'||text.length>p.maxTextUnits)return invalid();const at=now();prune(at);player={text,expires:at+p.transcriptMs};},

@@ -54,3 +54,8 @@ review-derived regression failed first, with and without an intervening read.
 Completion derives the known-duration endpoint from the accepted progress/time
 pair, preserving forward graph corrections instead of reverting to the original
 start clock. A separate reviewed delayed-completion regression failed first.
+
+Accepted forward progress also tightens slot expiry to its corrected last-word
+tail. A silent expired caption no longer consumes concurrent capacity while a
+completion callback is missing; this review-derived capacity regression failed
+first. Callbacks after that exact expiry are ignored.
