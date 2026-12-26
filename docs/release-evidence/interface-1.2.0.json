@@ -1,0 +1,23 @@
+{
+  "package": "@plasius/player-system-interface",
+  "version": "1.2.0",
+  "source": "a06b18ab669510edd9cb9bae25aaea9782162edf",
+  "mainCi": 51916173652,
+  "productionCd": 51916260548,
+  "productionDeployments": [
+    8858155851
+  ],
+  "archiveSha256": "260d6254485dd487ceea416eaa7c99277873ea52334a5f4512b89ffd6dd4e581",
+  "packedFiles": 15,
+  "registryBytesMatchPipeline": true,
+  "tagSourceMatches": true,
+  "registrySignatures": 2,
+  "verifiedAttestations": 2,
+  "installedCasesPerArchiveAndRegistry": 14,
+  "strictEsmCjsNodeNext": "passed;skipLibCheck:false",
+  "archiveAndRegistryAuditVulnerabilities": 0,
+  "nativeChromiumAndWebKit": "passed;restrictive CSP;zero external requests",
+  "optionalEntryBytes": 5301,
+  "physicalPhoneOrHostedGameQualified": false,
+  "actualOriginalGeometryVectorsPerModuleFormat": 1944
+}

@@ -55,3 +55,21 @@ lint/types/build/pack checks and full audit. Source/main CI and approved
 main/cd.yml/production OIDC publication, immutable archive/registry/provenance
 and real-consumer qualification precede adoption. Do not claim readiness or
 resolve other assigned/historical release tasks from this additive source work.
+
+
+## Verified1.2.0 release (26 December 2026)
+
+Version1.2.0 is published from `a06b18ab669510edd9cb9bae25aaea9782162edf` through the normal
+[main CI](https://github.com/Plasius-LTD/player-system-interface/actions/runs/51916173652) and
+[production CD](https://github.com/Plasius-LTD/player-system-interface/actions/runs/51916260548).
+The 15-file sealed archive equals the anonymous registry bytes
+(SHA256 `260d6254485dd487ceea416eaa7c99277873ea52334a5f4512b89ffd6dd4e581`). The tag dereferences that source.
+2 registry signatures and2 attestations verify; signed provenance
+binds the archive, source, main ref and owning cd.yml. Independent fresh archive
+and registry installations pass14 ESM/CJS cases each, strict NodeNext ESM/CJS
+types with skipLibCheck:false and full audit0. Native Chromium and WebKit load
+the 5301-byte optional ESM under restrictive CSP with zero external requests.
+
+This qualifies the public SDK entry, not host adoption, physical phone audio or
+a complete hosted game. The host retains admission, authentication, accessibility
+and its applicable rollout controls. See [sanitized evidence](../release-evidence/interface-1.2.0.json).

@@ -24,3 +24,7 @@ module format its own NodeNext declaration branch. Verify actual packed bytes,
 root compatibility, neutral consumers/types and native browser canvas execution
 before approving a registry release for use. See ADR0007 and the design for
 host responsibilities and rollout/cost limitations.
+
+The1.2.0 archive/registry/signature/provenance and independent ESM/CJS/types/native
+browser checks now pass; see the [release record](../design/measured-speech-bubbles.md).
+Physical phone, host adoption and product rollout remain host qualifications.

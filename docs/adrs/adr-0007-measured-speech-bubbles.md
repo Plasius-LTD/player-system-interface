@@ -1,6 +1,6 @@
 # ADR 0007: Optional measured speech-bubble layout
 
-Status: Accepted for implementation; publication and consumer qualification pending.
+Status: Accepted;1.2.0 publication and independent consumer qualification verified.
 
 ## Context
 
@@ -30,3 +30,5 @@ segmentation support. They must choose fragment and texture sizes that fit their
 renderer, and handle budget failures without losing accessible speech. A pure
 layout helper does not establish voice quality, moderation or hosted readiness.
 Tests, archive/registry identity and approved CI/CD remain adoption prerequisites.
+
+Release outcome: see the [qualified design record](../design/measured-speech-bubbles.md) and its source/CD/archive/registry/consumer evidence. No host rollout is implied.
