@@ -44,6 +44,42 @@ use the standard folio. See the
 [companion presentation ADR](docs/adrs/adr-0006-companion-presentation.md)
 for the renderer handoff and host responsibilities.
 
+### Measured speech bubbles (unreleased source)
+
+The optional `speech-bubbles` entry adds actual bounded text wrapping and tight
+rounded-body/tail geometry. It is source work pending an approved release and
+registry qualification; version1.1.0 does not expose this entry yet.
+
+```ts
+import { createSpeechBubbleLayout, type SpeechBubbleMeasure } from
+  "@plasius/player-system-interface/speech-bubbles";
+
+const layout = createSpeechBubbleLayout({
+  maxTextUnits: 512, maxLines: 8, maxMeasurements: 2048,
+  maxContentWidth: 360, maxBodyWidth: 420, minContentWidth: 24,
+  paddingX: 16, paddingY: 12, headerHeight: 20, lineHeight: 24,
+  radius: 18, radiusInset: 2, tailLength: 12, topInset: 4,
+});
+export function layoutCaption(text: string, measureFont: SpeechBubbleMeasure) {
+  return layout(text, 0, measureFont);
+}
+```
+
+Supply a fast, consistent synchronous font-width callback. Native
+`Intl.Segmenter` keeps combining marks, joined emoji and flags intact when long
+tokens wrap. Input/line/callback budgets and invalid or changed measurements
+produce fixed Input/Limit/Measurement errors; words are not silently clipped.
+Returned lines and geometry are frozen. `tailTipY` is a local geometry coordinate,
+not a screen position. The optional entry has no runtime imports or DOM/renderer
+dependency; existing root exports stay separate.
+
+The host owns approved text, currently spoken fragments, full accessible speech,
+playback timing/expiry, actual world anchors, fonts, rendering and theme. The
+callback cannot be interrupted if it does not return. See the
+[design](docs/design/measured-speech-bubbles.md) and
+[ADR0007](docs/adrs/adr-0007-measured-speech-bubbles.md) for budgets, trust and
+qualification. This calculation does not establish voice or hosted readiness.
+
 ## Demo
 
 ```bash

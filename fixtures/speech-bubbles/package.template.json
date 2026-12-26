@@ -1,0 +1,1 @@
+{"name":"independent-measured-bubble-browser","private":true,"type":"module","dependencies":{"@plasius/player-system-interface":"file:./adapter.tgz"},"devDependencies":{"playwright-core":"1.66.1"}}
