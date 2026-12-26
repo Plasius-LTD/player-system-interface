@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 ## Unreleased
 
 - **Added**
+  - (placeholder)
+
+- **Changed**
+  - (placeholder)
+
+- **Fixed**
+  - (placeholder)
+
+- **Security**
+  - (placeholder)
+
+## [1.2.0] - 2026-12-26
+
+- **Added**
   - Add optional renderer-independent measured speech-bubble wrapping and tight
     body/tail geometry, bounded captured policy, native grapheme boundaries and
     fixed failures; keep root panel/companion APIs unchanged (#73).
@@ -318,3 +332,4 @@ All notable changes to this project will be documented in this file.
 [1.0.11]: https://github.com/Plasius-LTD/player-system-interface/releases/tag/v1.0.11
 [1.0.12]: https://github.com/Plasius-LTD/player-system-interface/releases/tag/v1.0.12
 [1.1.0]: https://github.com/Plasius-LTD/player-system-interface/releases/tag/v1.1.0
+[1.2.0]: https://github.com/Plasius-LTD/player-system-interface/releases/tag/v1.2.0
