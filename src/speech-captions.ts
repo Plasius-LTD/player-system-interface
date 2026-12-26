@@ -66,7 +66,7 @@ function captureTiming(input:SpeechCaptionTiming,text:string,p:SpeechCaptionPoli
       const starts=[0];for(const part of new Intl.Segmenter('und',{granularity:'word'}).segment(text))if(part.isWordLike&&part.index>0&&text.slice(0,part.index).trim()){if(starts.length>=p.maxCues)return limited();starts.push(part.index);}
       if(!text.trim())return invalid();
       const ends=starts.slice(1).concat(text.length),weights=ends.map((end,i)=>Math.max(1,text.slice(starts[i],end).trim().length)),total=weights.reduce((sum,n)=>sum+n,0);let used=0;
-      rows=ends.map((endUnit,i)=>{const startMs=duration*used/total;used+=weights[i]!;return {startMs,endMs:duration*used/total,endUnit};});
+      rows=ends.map((endUnit,i)=>{const startMs=duration*used/total;used+=weights[i]!;return {startMs,endMs:i===ends.length-1?duration:duration*used/total,endUnit};});
     }else{
       if(!Array.isArray(raw.cues))return invalid();const length=Object.getOwnPropertyDescriptor(raw.cues,'length');if(!length||!('value'in length)||!integer(length.value,1,p.maxCues))return invalid();const count=length.value;
       const keys=Reflect.ownKeys(raw.cues);if(keys.length!==count+1||keys.some(key=>typeof key!=='string'||key!=='length'&&(!/^(0|[1-9]\d*)$/u.test(key)||Number(key)>=count)))return invalid();

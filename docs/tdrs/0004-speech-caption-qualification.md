@@ -39,3 +39,8 @@ Accepted forward progress also tightens slot expiry to its corrected last-word
 tail. A silent expired caption no longer consumes concurrent capacity while a
 completion callback is missing; this review-derived capacity regression failed
 first. Callbacks after that exact expiry are ignored.
+
+The final estimated cue endpoint equals the supplied duration exactly, avoiding
+floating rounding above valid fractional native-buffer durations. A failed-first
+regression spans21 frame/rate combinations; the installed/native fixtures use
+48007 real rendered frames at48000Hz. Earlier timing/resource cases are retained.
