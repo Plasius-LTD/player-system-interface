@@ -81,7 +81,7 @@ function captureTiming(input:SpeechCaptionTiming,text:string,p:SpeechCaptionPoli
     if(endUnit!==text.length)return invalid();return {duration,cues:Object.freeze(rows)};
   }catch(error){if(error instanceof SpeechCaptionLimitError)throw error;return invalid();}
 }
-interface Entry {token:number;line:SpeechCaptionLine;timing:Timing;phase:'pending'|'playing'|'ended'|'failed';expires:number;started:number|null;position:number;positionAt:number}
+interface Entry {token:number;line:SpeechCaptionLine;timing:Timing;phase:'pending'|'playing'|'ended'|'failed';expires:number;position:number;positionAt:number}
 /** Pure bounded caption state. Estimated cues approximate speech, not acoustic alignment. Cancel interrupted/paused media. */
 export function createSpeechCaptionTimeline(input:SpeechCaptionPolicy,clock:()=>number=()=>performance.now()):SpeechCaptionTimeline {
   const p=capturePolicy(input),entries=new Map<string,Entry>();let serial=0,disposed=false;let player:{text:string;expires:number}|undefined;
@@ -102,14 +102,14 @@ export function createSpeechCaptionTimeline(input:SpeechCaptionPolicy,clock:()=>
       if(typeof value.speakerId!=='string'||!/^([A-Za-z0-9][A-Za-z0-9._:-]{0,63})$/u.test(value.speakerId)||typeof value.name!=='string'||value.name.length>p.maxNameUnits||typeof value.text!=='string'||value.text.length>p.maxTextUnits||typeof concurrent!=='boolean')return invalid();
       const line=Object.freeze({speakerId:value.speakerId,name:value.name,text:value.text}),captured=captureTiming(timing,line.text,p),at=now();prune(at);
       if(concurrent&&!entries.has(line.speakerId)&&entries.size>=p.maxSpeakers)return limited();if(serial===Number.MAX_SAFE_INTEGER)return limited();
-      if(!concurrent)entries.clear();const id=++serial;entries.set(line.speakerId,{token:id,line,timing:captured,phase:'pending',expires:at+p.pendingMs,started:null,position:0,positionAt:at});return id;
+      if(!concurrent)entries.clear();const id=++serial;entries.set(line.speakerId,{token:id,line,timing:captured,phase:'pending',expires:at+p.pendingMs,position:0,positionAt:at});return id;
     },
     playback(id,event){
       token(id);if(!['started','ended','failed','cancelled'].includes(event))return invalid();if(disposed)return false;const at=now();prune(at);const row=find(id);if(!row)return false;
       if(event==='cancelled'){entries.delete(row.line.speakerId);return true;}if(row.phase==='ended'||row.phase==='failed'||row.phase==='pending'&&event==='ended')return false;
-      if(event==='started'){if(row.phase!=='pending')return false;row.phase='playing';row.started=at;row.positionAt=at;row.expires=at+(row.timing.cues?.at(-1)?.endMs??row.timing.duration??p.maxPlaybackMs)+p.tailMs;return true;}
+      if(event==='started'){if(row.phase!=='pending')return false;row.phase='playing';row.positionAt=at;row.expires=at+(row.timing.cues?.at(-1)?.endMs??row.timing.duration??p.maxPlaybackMs)+p.tailMs;return true;}
       row.phase=event==='failed'?'failed':'ended';row.expires=event==='failed'?at+p.tailMs:Math.min(row.expires,at+p.tailMs);
-      if(event==='ended'&&row.timing.duration!==null){const end=Math.min(at,(row.started??(at-row.timing.duration))+row.timing.duration);row.position=row.timing.duration;row.positionAt=end;row.expires=Math.min(row.expires,end+p.tailMs);}return true;
+      if(event==='ended'&&row.timing.duration!==null){const end=Math.min(at,row.positionAt+row.timing.duration-row.position);row.position=row.timing.duration;row.positionAt=end;row.expires=Math.min(row.expires,end+p.tailMs);}return true;
     },
     advance(id,positionMs){token(id);if(!finite(positionMs,0,p.maxPlaybackMs))return invalid();if(disposed)return false;const at=now();prune(at);const row=find(id);if(!row||row.phase!=='playing'||positionMs<row.position+Math.max(0,at-row.positionAt))return false;row.position=positionMs;row.positionAt=at;return true;},
     all(){if(disposed)return Object.freeze([]);const at=now();prune(at);return visible(at);},
