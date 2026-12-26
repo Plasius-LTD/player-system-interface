@@ -1,0 +1,23 @@
+# TDR0004: Speech-caption qualification
+
+Task77 inherits disabled host Feature2637. Retain missing-entry red before source.
+Add exact boundary/independent concurrent/stale-token/immutability/reset/disposal
+cases, explicit supplied/estimated cue windows, Unicode and structural budgets,
+malformed arrays/metadata, strict policies and synchronous clock faults. Capacity
+must free at the last spoken word tail even with trailing silence; the first
+word must remain hidden through leading silence. Both regressions failed first.
+
+Build before installed archive validation. Use anonymous fresh ESM/CJS consumers,
+byte-check every installed file, strict NodeNext .mts/.cts with skipLibCheck:false,
+legacy root/layout compatibility and full audits. A self-contained native ESM
+fixture under restrictive CSP uses real OfflineAudioContext duration with
+synthetic timing. Chromium/WebKit check cue appearance/rolling/expiry, old tokens,
+Unicode, transcript, clock rejection containment and disposal with0 external
+requests/unhandled errors. Silence-only offline rendering is not generated speech,
+music, live microphone, physical sound or acoustic alignment qualification.
+
+Compare untimed valid lifecycle traces against the captured original prototype;
+record domain/resource-hardening differences rather than overwrite its baseline.
+All changed runtime in combined LCOV>=80%, unchanged tests/thresholds/CI/CD and
+README/Unreleased/ADR/design evidence are required. Qualified registry artifacts/
+signed source provenance precede any private adapter or hosted consumption.

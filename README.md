@@ -258,3 +258,26 @@ Verified1.2.0 source, production CD, sealed/registry byte identity, provenance a
 independent installed ESM/CJS/types/browser results are recorded in
 [release evidence](docs/design/measured-speech-bubbles.md#verified120-release-26-december-2026).
 No physical mobile audio or complete hosted-game qualification is implied.
+
+
+## Speech caption presentation (unreleased source)
+
+The optional `@plasius/player-system-interface/speech-captions` entry implements
+bounded renderer-independent visibility and expiry beside speech-bubble layout.
+It is pending reviewed owning CI/CD/registry qualification; use no source or
+candidate alias. Audio adapters supply actual graph events and progress; hosts
+supply approved text, world anchors, accessible full history and lifecycle.
+
+Create a timeline with explicit speaker/text/name/cue/lifetime/tail budgets and
+an optional trusted synchronous monotonic clock. Prepare an approved line with
+explicit untimed, estimated-known-duration or supplied-cue timing. Forward actual
+started/ended/failed/cancelled events and graph position. Timed snapshots show
+rolling fragments and remove each word within the configured tail (at most2s).
+Leading silence stays empty; trailing silence cannot retain old words. Estimates
+are approximate, not forced alignment. Cancel paused/interrupted media.
+
+Concurrent slots, stale callbacks, transcript/transient notices and disposal are
+bounded. No media, DOM, React, timer, provider, network, storage, logging or
+authorization is introduced. See [the contract](docs/design/speech-caption-presentation.md),
+[ADR0008](docs/adrs/adr-0008-playback-caption-presentation.md) and
+[qualification](docs/tdrs/0004-speech-caption-qualification.md).
