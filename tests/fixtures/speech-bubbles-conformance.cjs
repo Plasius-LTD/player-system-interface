@@ -27,4 +27,12 @@ module.exports = function qualify(layout, root, format) {
     assert.throws(() => layout.createSpeechBubbleLayout({ ...policy, maxLines: 1 })("rain tomorrow", 0, measure), layout.SpeechBubbleLimitError);
     let calls = 0;assert.throws(() => layout.createSpeechBubbleLayout({ ...policy, maxMeasurements: 1 })("hi", 0, text => { calls++;return measure(text); }), layout.SpeechBubbleLimitError);assert.equal(calls, 1);
   });
+  test(format + " asynchronous measurement mistakes cannot leak a rejected Promise", async () => {
+    const run = layout.createSpeechBubbleLayout(policy), rejected = Promise.reject(Error('private async fixture'));
+    assert.throws(() => run('hi', 0, () => rejected), layout.SpeechBubbleMeasurementError);
+    assert.throws(() => run('hi', 0, () => Promise.resolve(10)), layout.SpeechBubbleMeasurementError);
+    let reads = 0;const thenable = Object.defineProperty({}, 'then', { get() { reads++;throw Error('private thenable'); } });
+    assert.throws(() => run('hi', 0, () => thenable), layout.SpeechBubbleMeasurementError);assert.equal(reads, 0);
+    await new Promise(resolve => setImmediate(resolve));
+  });
 };

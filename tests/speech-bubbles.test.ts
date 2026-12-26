@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+import { runInNewContext } from "node:vm";
 import { createSpeechBubbleLayout, SpeechBubbleInputError, SpeechBubbleLimitError, SpeechBubbleMeasurementError, type SpeechBubblePolicy } from "../src/speech-bubbles.js";
 
 const policy: SpeechBubblePolicy = {
@@ -91,6 +92,26 @@ describe("measured world speech-bubble layout", () => {
   it("contains record-reflection failures without exposing their details", () => {
     const revoked = Proxy.revocable({ ...policy }, {});revoked.revoke();
     expect(() => createSpeechBubbleLayout(revoked.proxy)).toThrow(new SpeechBubbleInputError());
+  });
+  it("rejects an oversized policy before reading its property descriptors", () => {
+    const descriptors = vi.fn(Reflect.getOwnPropertyDescriptor);
+    const input = new Proxy({ ...policy, extra: 1 }, { getOwnPropertyDescriptor: descriptors });
+    expect(() => createSpeechBubbleLayout(input as SpeechBubblePolicy)).toThrow(SpeechBubbleInputError);expect(descriptors).not.toHaveBeenCalled();
+  });
+  it("observes an accidentally asynchronous measurement rejection without leaking it", async () => {
+    const rejected = Promise.reject(Error('private async fixture detail'));
+    expect(() => layout()("a", 0, () => rejected as unknown as number)).toThrow(SpeechBubbleMeasurementError);
+    expect(() => layout()("a", 0, () => Promise.resolve(10) as unknown as number)).toThrow(SpeechBubbleMeasurementError);
+    await new Promise(resolve => setImmediate(resolve));
+  });
+  it("observes native Promise rejection from another realm", async () => {
+    const value: unknown = runInNewContext("Promise.reject(new Error('private cross realm fixture'))");
+    expect(() => layout()("a", 0, () => value as number)).toThrow(SpeechBubbleMeasurementError);
+    await new Promise(resolve => setImmediate(resolve));
+  });
+  it("does not invoke an untrusted thenable while rejecting its nonnumeric measurement", () => {
+    const then = vi.fn();const value = Object.defineProperty({}, 'then', { get: then });
+    expect(() => layout()("a", 0, () => value as unknown as number)).toThrow(SpeechBubbleMeasurementError);expect(then).not.toHaveBeenCalled();
   });
   it("fails on a grapheme that cannot fit instead of clipping or splitting it", () => {
     expect(() => layout()("💬", 0, () => 80)).toThrow(SpeechBubbleLimitError);

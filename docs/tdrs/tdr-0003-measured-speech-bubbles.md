@@ -13,6 +13,12 @@ segmentation. Fixed Input/Limit/Measurement errors preserve useful categories
 without carrying untrusted text or exception causes. Synchronous callbacks
 cannot be preempted and must be trusted fast local operations.
 
+Validate the own-key budget before reading the fixed policy descriptors.
+Nonnumeric results remain invalid, including native Promises. Observe their
+fulfilment/rejection using Promise.prototype.then's native brand operation;
+do not await or assimilate arbitrary thenables and never propagate the producer
+exception. Test native rejections from another realm as well as the local realm.
+
 Build a self-contained optional ESM/CJS entry without root re-export. Give each
 module format its own NodeNext declaration branch. Verify actual packed bytes,
 root compatibility, neutral consumers/types and native browser canvas execution

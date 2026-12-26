@@ -69,6 +69,8 @@ Supply a fast, consistent synchronous font-width callback. Native
 `Intl.Segmenter` keeps combining marks, joined emoji and flags intact when long
 tokens wrap. Input/line/callback budgets and invalid or changed measurements
 produce fixed Input/Limit/Measurement errors; words are not silently clipped.
+Accidentally returned native Promises are observed and rejected as invalid
+measurements without awaiting them or invoking arbitrary thenables.
 Returned lines and geometry are frozen. `tailTipY` is a local geometry coordinate,
 not a screen position. The optional entry has no runtime imports or DOM/renderer
 dependency; existing root exports stay separate.

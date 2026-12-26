@@ -27,7 +27,7 @@ it("qualifies actual installed ESM/CJS bytes, neutral consumers and strict decla
     writeFileSync(join(scratch, "consumer.test.mjs"), 'import * as layout from "@plasius/player-system-interface/speech-bubbles";import * as root from "@plasius/player-system-interface";import qualify from "./conformance.cjs";qualify(layout,root,"ESM");');
     writeFileSync(join(scratch, "consumer.test.cjs"), 'require("./conformance.cjs")(require("@plasius/player-system-interface/speech-bubbles"),require("@plasius/player-system-interface"),"CJS");');
     const output = run(process.execPath, ["--test", "--test-reporter=tap", "consumer.test.mjs", "consumer.test.cjs"]);
-    expect(output).toMatch(/# pass 12\b/u);expect(output).toMatch(/# fail 0\b/u);
+    expect(output).toMatch(/# pass 14\b/u);expect(output).toMatch(/# fail 0\b/u);
     const typeSource = 'import {createSpeechBubbleLayout,type SpeechBubblePolicy} from "@plasius/player-system-interface/speech-bubbles";declare const policy:SpeechBubblePolicy;const lines:readonly string[]=createSpeechBubbleLayout(policy)("hi",0,text=>text.length).lines;\n// @ts-expect-error readonly output\nlines.push("changed");\n// @ts-expect-error incomplete policy\ncreateSpeechBubbleLayout({maxLines:3});\n';
     for (const extension of ["mts", "cts"]) writeFileSync(join(scratch, "consumer." + extension), typeSource);
     writeFileSync(join(scratch, "tsconfig.json"), JSON.stringify({ compilerOptions: { strict: true, noEmit: true, target: "ES2022", module: "NodeNext", moduleResolution: "NodeNext", types: [], lib: ["ES2022"], skipLibCheck: false }, files: ["consumer.mts", "consumer.cts"] }));

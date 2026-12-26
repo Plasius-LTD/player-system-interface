@@ -25,6 +25,12 @@ grapheme, changed measurements, exhausted line/call budgets or invalid results;
 never silently remove words or return a partial layout. Errors contain fixed
 text without producer exceptions, speech or causes. No logs, caches or I/O.
 
+Check the policy key count before reading individual property descriptors.
+Reject asynchronous measurements immediately; observe native Promise rejection
+through the native Promise brand operation, without awaiting a result or
+assimilating arbitrary thenables. A programmer error must not leak a later
+producer rejection outside the fixed measurement failure.
+
 Return frozen detached lines and dimensions. Width is the outward-rounded max
 of line/header/minimum content widths plus horizontal padding; height is the
 outward-rounded vertical padding plus header and actual line count. Clamp the
@@ -36,8 +42,9 @@ speech/history, approved content, word playback timing and caption expiry.
 
 Synchronous work is bounded by text/line/call budgets. JavaScript cannot abort a
 measurement callback that does not return; supply only a fast trusted local
-port. This pure calculation has no asynchronous operations, retries or shared
-queue and needs no timers/network authorization of its own. It neither approves
+port. The calculation is synchronous, with rejection observation only for an
+invalid native Promise result. It has no retries/shared queue and needs no
+timers/network authorization of its own. It neither approves
 speech nor establishes mobile microphone/audio quality or hosted capacity.
 
 Requirements-derived unit tests precede source. Preserve old APIs and add actual

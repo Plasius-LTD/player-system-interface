@@ -42,11 +42,11 @@ const fields = ["maxTextUnits", "maxLines", "maxMeasurements", "maxContentWidth"
 function capturePolicy(input: SpeechBubblePolicy): SpeechBubblePolicy {
   try {
     if (!input || typeof input !== "object" || ![null, Object.prototype].includes(Object.getPrototypeOf(input))) throw new SpeechBubbleInputError();
-    const descriptors = Object.getOwnPropertyDescriptors(input);
-    if (Reflect.ownKeys(descriptors).length !== fields.length || Reflect.ownKeys(descriptors).some(key => typeof key !== "string" || !(fields as readonly string[]).includes(key))) throw new SpeechBubbleInputError();
+    const keys = Reflect.ownKeys(input);
+    if (keys.length !== fields.length || keys.some(key => typeof key !== "string" || !(fields as readonly string[]).includes(key))) throw new SpeechBubbleInputError();
     const copy = {} as Record<keyof SpeechBubblePolicy, number>;
     for (const key of fields) {
-      const descriptor = descriptors[key];
+      const descriptor = Object.getOwnPropertyDescriptor(input, key);
       if (!descriptor || !("value" in descriptor) || typeof descriptor.value !== "number" || !Number.isFinite(descriptor.value)) throw new SpeechBubbleInputError();
       copy[key] = descriptor.value;
     }
@@ -75,9 +75,15 @@ export function createSpeechBubbleLayout(input: SpeechBubblePolicy): SpeechBubbl
     let calls = 0;
     const measure = (value: string) => {
       if (++calls > policy.maxMeasurements) throw new SpeechBubbleLimitError();
-      let width: number;
+      let width: unknown;
       try { width = port(value); } catch { throw new SpeechBubbleMeasurementError(); }
-      if (typeof width !== "number" || !Number.isFinite(width) || width < 0 || width > 1048576) throw new SpeechBubbleMeasurementError();
+      if (typeof width !== "number") {
+        // Observe native Promise rejection without assimilating arbitrary thenables.
+        try { void Promise.prototype.then.call(width, () => undefined, () => undefined); }
+        catch { /* A non-Promise result has no native rejection to observe. */ }
+        throw new SpeechBubbleMeasurementError();
+      }
+      if (!Number.isFinite(width) || width < 0 || width > 1048576) throw new SpeechBubbleMeasurementError();
       return width;
     };
     const lines: string[] = [];
