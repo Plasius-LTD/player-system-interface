@@ -126,3 +126,39 @@ it("binds named visibility commands to a fresh turn even with no active screen",
   expect(() => s.present("current", 1)).toThrow();
   expect(() => createSpatialFocus(Infinity)).toThrow();
 });
+
+it("keeps scroll on the captured pane, drops it on replacement and look transfer", () => {
+  const s = setup();
+  s.contacts(1);
+  s.gaze([journal]);
+  expect(s.scroll(20, 100)).toBe(20);
+  s.gaze([]);
+  expect(s.scroll(10, 100)).toBe(30);
+  expect(s.inspect("map")?.scroll).toBe(30);
+  expect(s.inspect("journal")?.scroll).toBe(0);
+  s.present("map", 3);
+  s.gaze([map]);
+  expect(s.scroll(1, 100)).toBeUndefined();
+  s.contacts(2);
+  expect(s.scroll(1, 100)).toBeUndefined();
+});
+it("rejects ties relative to the actual minimum in either order", () => {
+  const s = setup();
+  s.present("third", 1);
+  const hits = [
+    map,
+    { ...journal, distance: 0.9999995 },
+    { ...map, id: "third", distance: 0.9999988 },
+  ];
+  for (const list of [hits, [...hits].reverse()]) {
+    s.gaze(list);
+    expect(s.listen()("command")).toEqual({ kind: "reject" });
+  }
+});
+it("invalidates the recorded offer on cancelled input", () => {
+  const s = setup();
+  const answer = s.listen();
+  s.contacts(3);
+  s.contacts(0);
+  expect(answer("yes")).toEqual({ kind: "reject" });
+});

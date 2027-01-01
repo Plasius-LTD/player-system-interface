@@ -39,6 +39,13 @@ export function createSpatialFocus(reach: number) {
   let ambiguous = false,
     generation = 0;
   let owner: "camera" | "panel" | "cancel" | "world" | undefined;
+  let captured: Surface | undefined;
+  function release(entry?: Surface) {
+    if (entry && captured === entry) {
+      captured = undefined;
+      owner = "cancel";
+    }
+  }
   function shift(next?: string, tie = false) {
     if (next !== focus || ambiguous !== tie) generation++;
     focus = next;
@@ -50,6 +57,7 @@ export function createSpatialFocus(reach: number) {
     const target = which === "current" ? (hidden ? focus : last) : which;
     for (const [id, entry] of surfaces) {
       if ((which === "all" || id === target) && entry.hidden !== hidden) {
+        release(entry);
         entry.hidden = hidden;
         changed.push(id);
         if (focus === id) shift();
@@ -73,6 +81,7 @@ export function createSpatialFocus(reach: number) {
         throw new RangeError("Invalid surface identity");
       const old = surfaces.get(id);
       if (old && old.revision === revision && old.decision === decision) return;
+      release(old);
       surfaces.set(id, {
         revision,
         decision,
@@ -92,34 +101,37 @@ export function createSpatialFocus(reach: number) {
     hide: (which: string) => visibility(which, true),
     restore: (which: string) => visibility(which, false),
     close(id: string) {
+      release(surfaces.get(id));
       if (surfaces.delete(id)) generation++;
       if (focus === id) shift();
       if (last === id) last = undefined;
     },
     gaze(hits: readonly SpatialIntersection[]) {
-      let nearest = Infinity,
-        id: string | undefined,
-        tie = false;
-      for (const hit of hits) {
-        const entry = surfaces.get(hit.id);
-        if (
-          !entry ||
-          entry.hidden ||
-          hit.occluded ||
-          !(hit.distance > 0 && hit.distance <= reach)
-        )
-          continue;
-        if (hit.distance < nearest - 1e-6) {
-          nearest = hit.distance;
-          id = hit.id;
-          tie = false;
-        } else if (Math.abs(hit.distance - nearest) <= 1e-6 && id !== hit.id)
-          tie = true;
-      }
+      const eligible = hits.filter(
+        (hit) =>
+          surfaces.get(hit.id)?.hidden === false &&
+          hit.occluded === false &&
+          hit.distance > 0 &&
+          hit.distance <= reach,
+      );
+      const nearest = eligible.reduce<SpatialIntersection | undefined>(
+        (best, hit) => (!best || hit.distance < best.distance ? hit : best),
+        undefined,
+      );
+      const id = nearest?.id;
+      const tie =
+        !!nearest &&
+        eligible.some(
+          (hit) => hit.id !== id && hit.distance - nearest.distance <= 1e-6,
+        );
       shift(tie ? undefined : id, tie);
     },
     scroll(delta: number, limit: number) {
-      const entry = focus && surfaces.get(focus);
+      const entry = owner
+        ? owner === "panel"
+          ? captured
+          : undefined
+        : focus && surfaces.get(focus);
       if (
         !entry ||
         !Number.isFinite(delta) ||
@@ -133,15 +145,21 @@ export function createSpatialFocus(reach: number) {
       return next;
     },
     contacts(count: number) {
+      if (count !== 1) captured = undefined;
       if (count === 0) return (owner = undefined);
       if (count === 2) {
         if (owner !== "camera") generation++;
         return (owner = "camera");
       }
-      if (count !== 1 || owner === "camera") return (owner = "cancel");
+      if (count !== 1 || owner === "camera") {
+        generation++;
+        return (owner = "cancel");
+      }
+      if (!owner && focus) captured = surfaces.get(focus);
       return (owner ??= ambiguous ? "cancel" : focus ? "panel" : "world");
     },
     cancel() {
+      captured = undefined;
       owner = undefined;
       generation++;
     },
