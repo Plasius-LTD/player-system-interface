@@ -4,6 +4,20 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+- **Added**
+  - (placeholder)
+
+- **Changed**
+  - (placeholder)
+
+- **Fixed**
+  - (placeholder)
+
+- **Security**
+  - (placeholder)
+
+## [1.4.0] - 2027-01-01
+
 - Document independently verified1.3.0 playback-caption artifacts, installed/native synthetic/original conformance and the separate host/audio qualification boundary.
 
 - **Added**
@@ -356,3 +370,4 @@ All notable changes to this project will be documented in this file.
 [1.1.0]: https://github.com/Plasius-LTD/player-system-interface/releases/tag/v1.1.0
 [1.2.0]: https://github.com/Plasius-LTD/player-system-interface/releases/tag/v1.2.0
 [1.3.0]: https://github.com/Plasius-LTD/player-system-interface/releases/tag/v1.3.0
+[1.4.0]: https://github.com/Plasius-LTD/player-system-interface/releases/tag/v1.4.0
