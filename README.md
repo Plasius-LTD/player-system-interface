@@ -297,3 +297,9 @@ duration regressions failed first. No gate was lowered. These checks qualify
 presentation, not physical microphone, acoustic alignment, iPhone, media-provider
 or hosted-game/cost admission. Host timing/approved text/lifetime wiring and
 separate companion/readiness/historical work remain their owners' responsibility.
+
+### Spatial focus
+
+Create one `createSpatialFocus(reach)` per viewport. Register open surfaces with `present(id, revision, decisionId?)`, submit the current ray intersections via `gaze(hits)` every presentation, including misses, and use `contacts(count)` for input ownership. Call `cancel()` on interruption. IDs “all” and “current” are reserved. A hidden surface requires explicit restoration. `close(id)` forgets scroll.
+
+Call `const resolve = session.listen()` **before** transcription. Pass one already classified command to that function. Reject stale results without world fallback. Hide and restore update local presentation only. Recheck any proposed decision at the authoritative action boundary, including replay protection. See [spatial focus](docs/design/spatial-focus.md).

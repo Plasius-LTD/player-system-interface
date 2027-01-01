@@ -704,3 +704,4 @@ export function assessInterfaceShellDefinition(
     violations: Object.freeze(violations),
   });
 }
+export * from "./spatial-focus.js";
