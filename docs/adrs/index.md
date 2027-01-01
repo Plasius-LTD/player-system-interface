@@ -8,3 +8,4 @@
 - [ADR-0006: Shared Companion Presentation](./adr-0006-companion-presentation.md)
 - [ADR-0007: Optional Measured Speech-Bubble Layout](./adr-0007-measured-speech-bubbles.md)
 - [ADR Template](./adr-template.md)
+- [ADR 0009 Spatial attention](adr-0009-spatial-focus.md)
