@@ -63,7 +63,7 @@ describe('independent named pane expansion',()=>{
    expect(parse(text)).toEqual({kind:'expansion',target});
   expect(parse('show map')).toEqual({kind:'navigation',action:'open',target:'atlas'});
   expect(parse('restore map')).toEqual({kind:'visibility',action:'restore',target:'atlas'});
-  for(const text of ['expand','expand current','expand all screens','expand blacksmith','expand map?','do not expand map','expand map and journal','expand map then hide all','collapse map'])expect(parse(text)).toEqual(reject);
+  for(const text of ['expand','expand current','expand all screens','expand blacksmith','expand map?','do not expand map','expand map and journal','expand map then hide all'])expect(parse(text)).toEqual(reject);
   expect(parseSpatialVoiceIntent(vocabulary,'expand map','npc')).toEqual({kind:'not-system'});
   for(const recipient of ['ambiguous','unresolved',undefined])expect(parseSpatialVoiceIntent(vocabulary,'expand map',recipient)).toEqual(reject);
   expect(()=>createSpatialVoiceVocabulary([{id:'atlas',aliases:['expand map']}])).toThrow('Invalid spatial voice vocabulary');
@@ -105,5 +105,41 @@ describe('independent named pane expansion',()=>{
   f.gaze([{id:'atlas',distance:1,occluded:false},{id:'journal',distance:1,occluded:false}]);expect(speak(f,'expand map')).toEqual(reject);
   gaze(f,'journal');f.contacts(2);expect(speak(f,'expand map')).toEqual(reject);
   f.contacts(0);expect(speak(f,'expand map')).toEqual({kind:'expansion',id:'atlas',revision:3});
+ });
+});
+
+
+describe('independent named pane compaction',()=>{
+ it('accepts only exact reviewed named compact/collapse speech, not hide, expansion, current/all or an action',()=>{
+  for(const [text,target] of [['compact map','atlas'],['please collapse the quest log panel','journal'],['System, compact my inventory.','inventory'],['compact spells','spells'],['collapse crafting','crafting']] as const)
+   expect(parse(text)).toEqual({kind:'compaction',target});
+  expect(parse('expand map')).toEqual({kind:'expansion',target:'atlas'});
+  expect(parse('close map')).toEqual({kind:'visibility',action:'hide',target:'atlas'});
+  expect(parse('restore map')).toEqual({kind:'visibility',action:'restore',target:'atlas'});
+  for(const text of ['compact','compact current','collapse all screens','compact blacksmith','compact map?','do not compact map','compact map and journal','collapse map then hide all','compact map!!'])expect(parse(text)).toEqual(reject);
+  for(const word of ['compact','collapse'])expect(()=>createSpatialVoiceVocabulary([{id:'atlas',aliases:[word+' map']}])).toThrow('Invalid spatial voice vocabulary');
+  expect(parseSpatialVoiceIntent(vocabulary,'collapse map','npc')).toEqual({kind:'not-system'});
+  for(const recipient of ['ambiguous','unresolved',undefined])expect(parseSpatialVoiceIntent(vocabulary,'compact map',recipient)).toEqual(reject);
+ });
+ it('proposes one exact visible named pane revision without changing other pane, scroll, focus, visibility or decision',()=>{
+  const f=createSpatialFocus(4);f.present('journal',3,'decision');f.present('atlas',7);f.present('inventory',9);gaze(f,'journal');
+  f.scroll(25,100);
+  const before=['journal','atlas','inventory'].map(id=>f.inspect(id));const once=captureSpatialVoiceIntent(f,vocabulary);
+  expect(once('compact map','system')).toEqual({kind:'compaction',id:'atlas',revision:7});expect(once('collapse journal','system')).toEqual(reject);
+  expect(['journal','atlas','inventory'].map(id=>f.inspect(id))).toEqual(before);
+  expect(speak(f,'yes')).toEqual({kind:'answer',id:'journal',revision:3,decision:'decision',accepted:true});
+  f.gaze([]);expect(speak(f,'collapse inventory')).toEqual({kind:'compaction',id:'inventory',revision:9});
+  expect(speak(f,'compact crafting')).toEqual(reject);f.hide('atlas');expect(speak(f,'compact map')).toEqual(reject);
+ });
+ it('rejects stale revision, explicit wrong target/kind, malformed adapter proposal, camera ownership and ambiguity',()=>{
+  const f=createSpatialFocus(3);f.present('atlas',1);f.present('journal',2);gaze(f,'journal');
+  const stale=captureSpatialVoiceIntent(f,vocabulary);f.present('atlas',2);expect(stale('compact map','system')).toEqual(reject);
+  const moved=captureSpatialVoiceIntent(f,vocabulary);gaze(f,'atlas');expect(moved('collapse journal','system')).toEqual(reject);
+  const touch=captureSpatialVoiceIntent(f,vocabulary);f.contacts(2);f.contacts(0);expect(touch('compact map','system')).toEqual(reject);
+  f.gaze([{id:'atlas',distance:1,occluded:false},{id:'journal',distance:1,occluded:false}]);expect(speak(f,'compact map')).toEqual(reject);
+  for(const fake of [{kind:'compaction',id:'journal',revision:1},{kind:'expansion',id:'atlas',revision:1},{kind:'compaction',id:'atlas',revision:-1},{kind:'compaction',id:'atlas',revision:NaN},{kind:'compaction',id:'atlas',revision:1.5}] as const){
+   const wrong=captureSpatialVoiceIntent({listen:()=>()=>fake},vocabulary);expect(wrong('compact map','system')).toEqual(reject);
+  }
+  const extra=captureSpatialVoiceIntent({listen:()=>()=>({kind:'compaction',id:'atlas',revision:2,unexpected:'private'})},vocabulary);expect(extra('compact map','system')).toEqual({kind:'compaction',id:'atlas',revision:2});
  });
 });

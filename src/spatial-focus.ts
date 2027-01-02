@@ -15,12 +15,13 @@ export type SpatialCommand =
   | "yes"
   | "no"
   | {
-      action: "hide" | "restore" | "expand";
+      action: "hide" | "restore" | "expand" | "compact";
       target: string;
     };
 export type SpatialProposal =
   | { kind: "visibility"; action: "hide" | "restore"; ids: readonly string[] }
   | { kind: "expansion"; id: string; revision: number }
+  | { kind: "compaction"; id: string; revision: number }
   | { kind: "reject" | "world" }
   | { kind: "panel"; id: string; revision: number }
   | {
@@ -172,12 +173,12 @@ export function createSpatialFocus(reach: number) {
         if (ticket !== generation || blocked) return { kind: "reject" };
         generation++;
         if (kind && typeof kind === "object") {
-          if (kind.action === "expand") {
-            // Named expansion is a proposal for one current visible surface,
+          if (kind.action === "expand" || kind.action === "compact") {
+            // Named size changes are proposals for one current visible surface,
             // not permission to change size, focus or another surface.
             const entry = surfaces.get(kind.target);
             return entry && !entry.hidden
-              ? { kind: "expansion", id: kind.target, revision: entry.revision }
+              ? { kind: kind.action === "expand" ? "expansion" : "compaction", id: kind.target, revision: entry.revision }
               : { kind: "reject" };
           }
           if (kind.action !== "restore" && kind.action !== "hide")

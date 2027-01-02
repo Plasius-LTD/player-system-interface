@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 ## Unreleased
 
 - **Added**
-  - (placeholder)
+  - Exact named compact/collapse proposal from onset-bound checked System speech, distinct from hide and expansion, with current visible pane revision and no automatic layout mutation (#86).
 
 - **Changed**
   - (placeholder)
