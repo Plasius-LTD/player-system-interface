@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 ## Unreleased
 
 - **Added**
+  - (placeholder)
+
+- **Changed**
+  - (placeholder)
+
+- **Fixed**
+  - (placeholder)
+
+- **Security**
+  - (placeholder)
+
+## [1.5.0] - 2027-01-02
+
+- **Added**
   - Opt-in bounded, passive critical companion world cue with measured fixed physical geometry, safe full-world-pane fallback, scene occlusion and retained semantic text (#69).
 
 - **Changed**
@@ -371,3 +385,4 @@ All notable changes to this project will be documented in this file.
 [1.2.0]: https://github.com/Plasius-LTD/player-system-interface/releases/tag/v1.2.0
 [1.3.0]: https://github.com/Plasius-LTD/player-system-interface/releases/tag/v1.3.0
 [1.4.0]: https://github.com/Plasius-LTD/player-system-interface/releases/tag/v1.4.0
+[1.5.0]: https://github.com/Plasius-LTD/player-system-interface/releases/tag/v1.5.0
