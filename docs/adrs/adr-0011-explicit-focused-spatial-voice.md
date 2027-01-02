@@ -10,6 +10,20 @@ The host must determine who is being spoken to before interpreting System comman
 
 `captureSpatialVoiceIntent(focus,vocabulary)` takes the existing `focus.listen()` ticket at **speech onset**. The host later supplies the final checked utterance and proven recipient. Consume at most one final candidate, including invalid/non-System turns; never recreate a focus ticket after recognition. Use the existing resolver for visibility, literal decision and navigation: stale/hidden/ambiguous/camera focus rejects, answer requires the exact current focused decision; navigation includes the captured world/panel revision for host validation. Visibility uses the existing focus controller's local UI mutation; gameplay and content access are still host-owned. The host must check the returned focus/decision identity, permissions and current input ownership before performing navigation or any checked decision. No raw audio, provider, model accuracy claim, remote feature, site route or production activation.
 
+### Named compaction parity
+
+`compact <named panel>` and `collapse <named panel>` yield a distinct
+`compaction` candidate, not hide/restore, leave, expansion or navigation.
+As for expansion, only exact reviewed non-special targets are admitted; the
+existing onset-bound resolver proposes the current visible registered target
+ID and revision without mutating visibility, focus, scroll, mode or decision.
+Both verbs are reserved in vocabulary aliases to prevent an ambiguous competing
+bare name. Unknown, current/all, negated, compound, interrogative, NPC,
+ambiguous or stale turns remain rejected. Hosts must independently verify the
+exact submitted target revision, native presentation, current expanded state
+and permission, then invoke the existing scoped compact action affecting only
+that pane. No automatic close, layout, action or confirmation is granted.
+
 ## Evidence and future host adoption
 
 Neutral test configuration uses site-like panel labels (atlas/map, journal, inventory, crafting, spells) as synthetic known examples, not training, held-out corpora or language inference. Site's existing `localWords`, `prepareCommandDecision`, `focus-glass.capture` provide legacy literal “system”, “open system”, atlas/journal/inventory/spells/crafting, “close system”, “return to world”, exact yes/no, and hide/restore current/all/map/journal/inventory/System; newly proposed bounded phrases remain opt-in. Existing host literal command handling before NPC recipient resolution is a separate integration risk; package candidate only admits after trusted recipient classification, never supplies a routing bypass. Preserve original leave behavior for “close system” and “return to world”. Existing actual focus resolver tests plus installed package consumer and ordinary source CI required before package adoption. Host route must preserve checked recipient decision and focus token; no claim actual open-mic calibration, speech coverage or delivery until separate real integration.
