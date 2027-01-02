@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 ## Unreleased
 
 - **Added**
+  - (placeholder)
+
+- **Changed**
+  - (placeholder)
+
+- **Fixed**
+  - (placeholder)
+
+- **Security**
+  - (placeholder)
+
+## [1.6.0] - 2027-01-02
+
+- **Added**
   - Optional host-reviewed explicitly addressed System speech intent and one-shot existing spatial focus resolution; NPC/ambiguous scope never reinterpreted, literal focused confirmations only (#86).
 
 - **Changed**
@@ -386,3 +400,4 @@ All notable changes to this project will be documented in this file.
 [1.3.0]: https://github.com/Plasius-LTD/player-system-interface/releases/tag/v1.3.0
 [1.4.0]: https://github.com/Plasius-LTD/player-system-interface/releases/tag/v1.4.0
 [1.5.0]: https://github.com/Plasius-LTD/player-system-interface/releases/tag/v1.5.0
+[1.6.0]: https://github.com/Plasius-LTD/player-system-interface/releases/tag/v1.6.0
