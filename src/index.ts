@@ -706,3 +706,5 @@ export function assessInterfaceShellDefinition(
   });
 }
 export * from "./spatial-focus.js";
+
+export * from "./spatial-voice-intent.js";
