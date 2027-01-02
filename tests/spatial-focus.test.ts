@@ -162,3 +162,75 @@ it("invalidates the recorded offer on cancelled input", () => {
   s.contacts(0);
   expect(answer("yes")).toEqual({ kind: "reject" });
 });
+
+it.each(["current", "map", "all"])("restores %s through a text-only hidden revision without granting old actions", target => {
+  const s = setup();
+  s.scroll(40, 100);
+  s.hide(target === "all" ? "all" : "current");
+  const restore = s.listen();
+  s.present("map", 3, "offer-new");
+  s.present("journal", 2);
+  expect(restore({ action: "restore", target })).toEqual({
+    kind: "visibility", action: "restore", ids: target === "all" ? ["journal", "map"] : ["map"]
+  });
+  expect(s.inspect("map")).toEqual({ status: "visible", scroll: 40 });
+  expect(restore({ action: "restore", target })).toEqual({ kind: "reject" });
+  s.gaze([map]);
+  for (const kind of ["yes", "no", "command", {action:"hide",target:"map"}, {action:"expand",target:"map"}, {action:"compact",target:"map"}] as const) {
+    const action = s.listen();
+    s.present("map", 4, "another");
+    expect(action(kind)).toEqual({ kind: "reject" });
+    s.present("map", 3, "offer-new");
+  }
+});
+
+it("keeps explicit restore stale after real ownership, membership, visibility, gaze or newer-turn changes",()=>{
+  for (const change of [
+    (s:ReturnType<typeof setup>)=>s.gaze([journal]),
+    (s:ReturnType<typeof setup>)=>s.gaze([{...journal,distance:1},{...journal,id:"other",distance:1}]),
+    (s:ReturnType<typeof setup>)=>s.present("new",1),
+    (s:ReturnType<typeof setup>)=>{s.close("map");s.present("map",3);s.hide("map");},
+    (s:ReturnType<typeof setup>)=>s.hide("journal"),
+    (s:ReturnType<typeof setup>)=>{s.restore("map");s.hide("map");},
+    (s:ReturnType<typeof setup>)=>{s.contacts(2);s.contacts(0);},
+    (s:ReturnType<typeof setup>)=>{s.contacts(1);s.contacts(0);},
+    (s:ReturnType<typeof setup>)=>s.cancel(),
+    (s:ReturnType<typeof setup>)=>s.listen(),
+  ]) {
+    const s=setup();s.present("other",1);s.hide("map");
+    const restore=s.listen();
+    change(s);
+    expect(restore({action:"restore",target:"map"})).toEqual({kind:"reject"});
+    expect(s.inspect("map")?.status).toBe("hidden");
+  }
+  const scrolled=setup();scrolled.hide("map");scrolled.gaze([journal]);
+  const beforeScroll=scrolled.listen();scrolled.scroll(10,100);
+  expect(beforeScroll({action:"restore",target:"map"})).toEqual({kind:"reject"});
+  const s=setup();s.hide("journal");
+  s.contacts(1);
+  const restore=s.listen();
+  s.present("map",3,"offer-new"); // changes the actual captured pointer owner
+  expect(restore({action:"restore",target:"journal"})).toEqual({kind:"reject"});
+  expect(s.inspect("journal")?.status).toBe("hidden");
+});
+
+it("keeps a restore fresh through genuine no-op close, repaint, scroll and release",()=>{
+  const s=setup();s.hide("map");s.gaze([journal]);
+  const restore=s.listen();
+  s.close("missing");
+  s.present("journal",1);
+  expect(s.scroll(0,100)).toBe(0);
+  expect(s.contacts(0)).toBeUndefined();
+  expect(restore({action:"restore",target:"map"})).toEqual({kind:"visibility",action:"restore",ids:["map"]});
+});
+
+it("rejects a restore begun during a repeated two-finger camera contact, then accepts a new turn after release",()=>{
+  const s=setup();s.hide("map");
+  expect(s.contacts(2)).toBe("camera");
+  const blocked=s.listen();
+  expect(s.contacts(2)).toBe("camera");
+  expect(blocked({action:"restore",target:"map"})).toEqual({kind:"reject"});
+  expect(s.inspect("map")?.status).toBe("hidden");
+  expect(s.contacts(0)).toBeUndefined();
+  expect(s.listen()({action:"restore",target:"map"})).toEqual({kind:"visibility",action:"restore",ids:["map"]});
+});
