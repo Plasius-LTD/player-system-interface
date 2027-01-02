@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 ## Unreleased
 
 - **Added**
-  - (placeholder)
+  - Optional host-reviewed explicitly addressed System speech intent and one-shot existing spatial focus resolution; NPC/ambiguous scope never reinterpreted, literal focused confirmations only (#86).
 
 - **Changed**
   - (placeholder)

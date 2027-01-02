@@ -11,3 +11,5 @@
 - [ADR 0009 Spatial attention](adr-0009-spatial-focus.md)
 
 - [ADR-0010: Passive companion critical world cue](./adr-0010-companion-critical-cue.md)
+
+- [ADR-0011 Explicitly addressed focused spatial voice](adr-0011-explicit-focused-spatial-voice.md)
