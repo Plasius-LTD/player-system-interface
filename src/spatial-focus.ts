@@ -39,17 +39,23 @@ export function createSpatialFocus(reach: number) {
   const surfaces = new Map<string, Surface>();
   let focus: string | undefined, last: string | undefined;
   let ambiguous = false,
-    generation = 0;
+    generation = 0,
+    restoreGeneration = 0;
+  // Restore only changes visibility of already-known surface identities. A
+  // live text/decision repaint is not a new identity or visibility change.
+  // Every other captured intent still uses the strict content generation.
+  const invalidate = () => { generation++; restoreGeneration++; };
   let owner: "camera" | "panel" | "cancel" | "world" | undefined;
   let captured: Surface | undefined;
   function release(entry?: Surface) {
     if (entry && captured === entry) {
       captured = undefined;
       owner = "cancel";
+      restoreGeneration++;
     }
   }
   function shift(next?: string, tie = false) {
-    if (next !== focus || ambiguous !== tie) generation++;
+    if (next !== focus || ambiguous !== tie) invalidate();
     focus = next;
     ambiguous = tie;
     if (next) last = next;
@@ -65,7 +71,7 @@ export function createSpatialFocus(reach: number) {
         if (focus === id) shift();
       }
     }
-    if (changed.length) generation++;
+    if (changed.length) invalidate();
     return changed;
   }
   return {
@@ -90,7 +96,8 @@ export function createSpatialFocus(reach: number) {
         scroll: old?.scroll ?? 0,
         hidden: old?.hidden ?? false,
       });
-      generation++;
+      if (old) generation++;
+      else invalidate();
     },
     inspect(id: string) {
       const entry = surfaces.get(id);
@@ -104,7 +111,7 @@ export function createSpatialFocus(reach: number) {
     restore: (which: string) => visibility(which, false),
     close(id: string) {
       release(surfaces.get(id));
-      if (surfaces.delete(id)) generation++;
+      if (surfaces.delete(id)) invalidate();
       if (focus === id) shift();
       if (last === id) last = undefined;
     },
@@ -142,36 +149,43 @@ export function createSpatialFocus(reach: number) {
       )
         return;
       const next = Math.min(limit, Math.max(0, entry.scroll + delta));
-      if (next !== entry.scroll) generation++;
+      if (next !== entry.scroll) invalidate();
       entry.scroll = next;
       return next;
     },
     contacts(count: number) {
       if (count !== 1) captured = undefined;
-      if (count === 0) return (owner = undefined);
+      if (count === 0) {
+        if (owner) restoreGeneration++;
+        return (owner = undefined);
+      }
       if (count === 2) {
-        if (owner !== "camera") generation++;
+        if (owner !== "camera") invalidate();
         return (owner = "camera");
       }
       if (count !== 1 || owner === "camera") {
-        generation++;
+        invalidate();
         return (owner = "cancel");
       }
-      if (!owner && focus) captured = surfaces.get(focus);
+      if (!owner) {
+        restoreGeneration++;
+        if (focus) captured = surfaces.get(focus);
+      }
       return (owner ??= ambiguous ? "cancel" : focus ? "panel" : "world");
     },
     cancel() {
       captured = undefined;
       owner = undefined;
-      generation++;
+      invalidate();
     },
     listen() {
-      const ticket = ++generation;
+      const ticket = ++generation, restoreTicket = ++restoreGeneration;
       const id = focus;
       const blocked = ambiguous || owner === "camera" || owner === "cancel";
       return (kind: SpatialCommand): SpatialProposal => {
-        if (ticket !== generation || blocked) return { kind: "reject" };
-        generation++;
+        const restoring = typeof kind === "object" && kind !== null && kind.action === "restore";
+        if (blocked || (restoring ? restoreTicket !== restoreGeneration : ticket !== generation)) return { kind: "reject" };
+        invalidate();
         if (kind && typeof kind === "object") {
           if (kind.action === "expand" || kind.action === "compact") {
             // Named size changes are proposals for one current visible surface,

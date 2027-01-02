@@ -352,3 +352,7 @@ proposal is a host no-op/rejection, not a successful layout change. Hosts still 
 recipient, focus/decision revision and any resulting action; this is not an
 STT/Analyst, permission or confirmation grant. No automatic layout or input behavior changes.
 See [ADR 0011](docs/adrs/adr-0011-explicit-focused-spatial-voice.md).
+
+### Captured restoration
+
+A named, current, or all-pane restore is a presentation-only operation on an existing surface identity. It may survive a text/decision revision refresh of that same identity, while the current gesture, gaze/focus, surface membership, visibility and capture sequence remain unchanged. An actual new/closed/replaced identity, changed visibility, movement of focus, captured pointer replacement, scroll, cancellation or newer listener still invalidates it. All commands, actions, answers, hides and expand/compact proposals remain bound to the strict content revision. Hosts continue to validate actual presentation and gameplay authority separately.
