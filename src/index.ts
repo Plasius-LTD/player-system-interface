@@ -1,4 +1,5 @@
 export * from "./companion.js";
+export * from "./companion-critical-cue.js";
 
 export interface PackageDescriptor {
   readonly packageName: string;
