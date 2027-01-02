@@ -11,6 +11,20 @@ All notable changes to this project will be documented in this file.
   - (placeholder)
 
 - **Fixed**
+  - (placeholder)
+
+- **Security**
+  - (placeholder)
+
+## [1.8.1] - 2027-01-02
+
+- **Added**
+  - (placeholder)
+
+- **Changed**
+  - (placeholder)
+
+- **Fixed**
   - Preserve fresh explicit pane restoration through text-only repaint of existing surface identities without relaxing the stale boundaries for actual focus, visibility, gesture, membership, or other captured commands.
 
 - **Security**
@@ -431,3 +445,4 @@ All notable changes to this project will be documented in this file.
 [1.6.0]: https://github.com/Plasius-LTD/player-system-interface/releases/tag/v1.6.0
 [1.7.0]: https://github.com/Plasius-LTD/player-system-interface/releases/tag/v1.7.0
 [1.8.0]: https://github.com/Plasius-LTD/player-system-interface/releases/tag/v1.8.0
+[1.8.1]: https://github.com/Plasius-LTD/player-system-interface/releases/tag/v1.8.1
