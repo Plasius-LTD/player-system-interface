@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 ## Unreleased
 
 - **Added**
+  - (placeholder)
+
+- **Changed**
+  - (placeholder)
+
+- **Fixed**
+  - (placeholder)
+
+- **Security**
+  - (placeholder)
+
+## [1.8.0] - 2027-01-02
+
+- **Added**
   - Exact named compact/collapse proposal from onset-bound checked System speech, distinct from hide and expansion, with current visible pane revision and no automatic layout mutation (#86).
 
 - **Changed**
@@ -416,3 +430,4 @@ All notable changes to this project will be documented in this file.
 [1.5.0]: https://github.com/Plasius-LTD/player-system-interface/releases/tag/v1.5.0
 [1.6.0]: https://github.com/Plasius-LTD/player-system-interface/releases/tag/v1.6.0
 [1.7.0]: https://github.com/Plasius-LTD/player-system-interface/releases/tag/v1.7.0
+[1.8.0]: https://github.com/Plasius-LTD/player-system-interface/releases/tag/v1.8.0
