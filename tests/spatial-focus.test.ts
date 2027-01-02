@@ -213,3 +213,24 @@ it("keeps explicit restore stale after real ownership, membership, visibility, g
   expect(restore({action:"restore",target:"journal"})).toEqual({kind:"reject"});
   expect(s.inspect("journal")?.status).toBe("hidden");
 });
+
+it("keeps a restore fresh through genuine no-op close, repaint, scroll and release",()=>{
+  const s=setup();s.hide("map");s.gaze([journal]);
+  const restore=s.listen();
+  s.close("missing");
+  s.present("journal",1);
+  expect(s.scroll(0,100)).toBe(0);
+  expect(s.contacts(0)).toBeUndefined();
+  expect(restore({action:"restore",target:"map"})).toEqual({kind:"visibility",action:"restore",ids:["map"]});
+});
+
+it("rejects a restore begun during a repeated two-finger camera contact, then accepts a new turn after release",()=>{
+  const s=setup();s.hide("map");
+  expect(s.contacts(2)).toBe("camera");
+  const blocked=s.listen();
+  expect(s.contacts(2)).toBe("camera");
+  expect(blocked({action:"restore",target:"map"})).toEqual({kind:"reject"});
+  expect(s.inspect("map")?.status).toBe("hidden");
+  expect(s.contacts(0)).toBeUndefined();
+  expect(s.listen()({action:"restore",target:"map"})).toEqual({kind:"visibility",action:"restore",ids:["map"]});
+});
