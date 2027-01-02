@@ -9,15 +9,16 @@ export type SpatialVoiceRejected=Readonly<{kind:'reject'}>|Readonly<{kind:'not-s
 export type SpatialVoiceIntent=SpatialVoiceRejected
  | Readonly<{kind:'answer';accepted:boolean}>
  | Readonly<{kind:'visibility';action:'hide'|'restore';target:string}>
+ | Readonly<{kind:'expansion';target:string}>
  | Readonly<{kind:'navigation';action:'open';target:string}>
  | Readonly<{kind:'navigation';action:'leave'}>;
 export type SpatialVoiceProposal=SpatialVoiceRejected
- | Extract<SpatialProposal,{kind:'answer'|'visibility'}>
+ | Extract<SpatialProposal,{kind:'answer'|'visibility'|'expansion'}>
  | Readonly<{kind:'navigation';action:'open';target:string;focus:Extract<SpatialProposal,{kind:'panel'}>|Readonly<{kind:'world'}>}>
  | Readonly<{kind:'navigation';action:'leave';focus:Extract<SpatialProposal,{kind:'panel'}>|Readonly<{kind:'world'}>}>;
 const captured=new WeakMap<SpatialVoiceVocabulary,ReadonlyMap<string,string>>();
 const reject=Object.freeze({kind:'reject' as const}),notSystem=Object.freeze({kind:'not-system' as const});
-const reserved=new Set(['yes','no','not','never','and','or','then','but','please','the','my','me','open','show','hide','restore','close','dismiss','bring','back','up','display','current','all','screen','screens','panel','panels','return','to']);
+const reserved=new Set(['yes','no','not','never','and','or','then','but','please','the','my','me','open','show','hide','restore','close','dismiss','bring','back','up','display','expand','current','all','screen','screens','panel','panels','return','to']);
 function array(raw:unknown,max:number,min:number):unknown[]{
  if(!Array.isArray(raw)||Object.getPrototypeOf(raw)!==Array.prototype)throw new TypeError();
  const length=Object.getOwnPropertyDescriptor(raw,'length')?.value;if(!Number.isSafeInteger(length)||length<min||length>max||Reflect.ownKeys(raw).length!==length+1)throw new TypeError();
@@ -54,12 +55,13 @@ export function parseSpatialVoiceIntent(handle:unknown,text:unknown,recipient:un
  if(!/^[a-z]+(?: [a-z]+)*$/.test(words))return reject;
  if(words==='close system'||words==='return to world')return Object.freeze({kind:'navigation',action:'leave'});
  const bare=names.get(words);if(bare)return Object.freeze({kind:'navigation',action:'open',target:bare});
- const phrase=/^(bring back|bring up|hide|restore|dismiss|close|show|open|display) (.+)$/.exec(words);if(!phrase)return reject;
+ const phrase=/^(bring back|bring up|hide|restore|dismiss|close|show|open|display|expand) (.+)$/.exec(words);if(!phrase)return reject;
  const verb=phrase[1]!;let targetWords=phrase[2]!;if(verb==='show'&&targetWords.startsWith('me '))targetWords=targetWords.slice(3);
  targetWords=targetWords.replace(/^(?:the|my) /,'').replace(/ (?:screens?|panels?)$/,'');
  const special=targetWords==='current'||targetWords==='all',target=special?targetWords:names.get(targetWords);if(!target)return reject;
  if(verb==='hide'||verb==='dismiss'||verb==='close'||verb==='restore'||verb==='bring back'||(verb==='show'&&special))return Object.freeze({kind:'visibility',action:verb==='hide'||verb==='dismiss'||verb==='close'?'hide':'restore',target});
  if(special)return reject;
+ if(verb==='expand')return Object.freeze({kind:'expansion',target});
  return Object.freeze({kind:'navigation',action:'open',target});
 }
 interface SpatialOneShotFocus {listen(): (command:SpatialCommand)=>SpatialProposal}
@@ -75,6 +77,12 @@ export function captureSpatialVoiceIntent(focus:SpatialOneShotFocus,handle:unkno
   if(intent.kind==='reject'||intent.kind==='not-system')return intent;
   if(intent.kind==='answer'){const proposal=resolve(intent.accepted?'yes':'no');return proposal.kind==='answer'?Object.freeze({...proposal}):reject;}
   if(intent.kind==='visibility'){const proposal=resolve({action:intent.action,target:intent.target});return proposal.kind==='visibility'?Object.freeze({...proposal,ids:Object.freeze([...proposal.ids])}):reject;}
+  if(intent.kind==='expansion'){
+   const proposal=resolve({action:'expand',target:intent.target});
+   return proposal.kind==='expansion'&&proposal.id===intent.target&&
+     Number.isSafeInteger(proposal.revision)&&proposal.revision>=0
+     ?Object.freeze({kind:'expansion',id:proposal.id,revision:proposal.revision}):reject;
+  }
   const proposal=resolve('command');if(proposal.kind!=='panel'&&proposal.kind!=='world')return reject;
   const capturedFocus=proposal.kind==='panel'?Object.freeze({...proposal}):Object.freeze({kind:'world' as const});
   return Object.freeze({...intent,focus:capturedFocus});

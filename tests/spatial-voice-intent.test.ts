@@ -56,3 +56,54 @@ describe('reviewed explicitly addressed spatial System speech',()=>{
   expect(parseSpatialVoiceIntent({...valid},'map','system')).toEqual(reject);expect(parseSpatialVoiceIntent(null,'map','system')).toEqual(reject);const f=createSpatialFocus(2);expect(()=>captureSpatialVoiceIntent(f,{...valid})).toThrow('Invalid spatial voice vocabulary');expect(()=>createSpatialVoiceVocabulary([Object.defineProperty({id:'atlas',aliases:['map']},'aliases',{enumerable:true,get(){throw Error('getter');}})])).toThrow('Invalid spatial voice vocabulary');
  });
 });
+
+describe('independent named pane expansion',()=>{
+ it('recognizes only a named reviewed pane, never open/show, current/all or unclear language',()=>{
+  for(const [text,target] of [['expand map','atlas'],['please expand the quest log panel','journal'],['System, expand my inventory.','inventory'],['expand spells','spells'],['expand crafting','crafting']] as const)
+   expect(parse(text)).toEqual({kind:'expansion',target});
+  expect(parse('show map')).toEqual({kind:'navigation',action:'open',target:'atlas'});
+  expect(parse('restore map')).toEqual({kind:'visibility',action:'restore',target:'atlas'});
+  for(const text of ['expand','expand current','expand all screens','expand blacksmith','expand map?','do not expand map','expand map and journal','expand map then hide all','collapse map'])expect(parse(text)).toEqual(reject);
+  expect(parseSpatialVoiceIntent(vocabulary,'expand map','npc')).toEqual({kind:'not-system'});
+  for(const recipient of ['ambiguous','unresolved',undefined])expect(parseSpatialVoiceIntent(vocabulary,'expand map',recipient)).toEqual(reject);
+  expect(()=>createSpatialVoiceVocabulary([{id:'atlas',aliases:['expand map']}])).toThrow('Invalid spatial voice vocabulary');
+ });
+ it('binds the exact visible named pane revision without mutating any pane, focus or decision',()=>{
+  const focus=createSpatialFocus(4);
+  focus.present('journal',3,'visit');focus.present('atlas',7);focus.present('inventory',9);gaze(focus,'journal');
+  expect(speak(focus,'expand map')).toEqual({kind:'expansion',id:'atlas',revision:7});
+  expect(focus.inspect('journal')).toEqual({status:'focused',scroll:0});
+  expect(focus.inspect('atlas')).toEqual({status:'visible',scroll:0});
+  expect(focus.inspect('inventory')).toEqual({status:'visible',scroll:0});
+  expect(speak(focus,'yes')).toEqual({kind:'answer',id:'journal',revision:3,decision:'visit',accepted:true});
+  const once=captureSpatialVoiceIntent(focus,vocabulary);
+  expect(once('expand inventory','system')).toEqual({kind:'expansion',id:'inventory',revision:9});
+  expect(once('expand map','system')).toEqual(reject);
+  focus.gaze([]);
+  expect(speak(focus,'expand map')).toEqual({kind:'expansion',id:'atlas',revision:7});
+  expect(speak(focus,'expand crafting')).toEqual(reject);
+  focus.hide('atlas');expect(speak(focus,'expand map')).toEqual(reject);
+  focus.restore('atlas');expect(speak(focus,'expand map')).toEqual({kind:'expansion',id:'atlas',revision:7});
+ });
+ it('rejects mismatched or invalid named proposals from a custom focus adapter',()=>{
+  const wrong=captureSpatialVoiceIntent({listen:()=>()=>({kind:'expansion',id:'journal',revision:1})},vocabulary);
+  expect(wrong('expand map','system')).toEqual(reject);
+  for(const revision of [-1,NaN,1.5,Infinity]){
+   const invalid=captureSpatialVoiceIntent({listen:()=>()=>({kind:'expansion',id:'atlas',revision})},vocabulary);
+   expect(invalid('expand map','system')).toEqual(reject);
+  }
+  const extra=captureSpatialVoiceIntent({listen:()=>()=>({kind:'expansion',id:'atlas',revision:1,unexpected:'private'})},vocabulary);
+  expect(extra('expand map','system')).toEqual({kind:'expansion',id:'atlas',revision:1});
+ });
+ it('rejects stale, hidden, changed, camera-owned and ambiguous pane binding',()=>{
+  const f=createSpatialFocus(3);f.present('atlas',1);f.present('journal',2);gaze(f,'journal');
+  const old=captureSpatialVoiceIntent(f,vocabulary);f.present('atlas',2);expect(old('expand map','system')).toEqual(reject);
+  const close=captureSpatialVoiceIntent(f,vocabulary);f.close('atlas');expect(close('expand map','system')).toEqual(reject);
+  f.present('atlas',3);
+  const moved=captureSpatialVoiceIntent(f,vocabulary);gaze(f,'atlas');expect(moved('expand journal','system')).toEqual(reject);
+  const touch=captureSpatialVoiceIntent(f,vocabulary);f.contacts(2);f.contacts(0);expect(touch('expand map','system')).toEqual(reject);
+  f.gaze([{id:'atlas',distance:1,occluded:false},{id:'journal',distance:1,occluded:false}]);expect(speak(f,'expand map')).toEqual(reject);
+  gaze(f,'journal');f.contacts(2);expect(speak(f,'expand map')).toEqual(reject);
+  f.contacts(0);expect(speak(f,'expand map')).toEqual({kind:'expansion',id:'atlas',revision:3});
+ });
+});
