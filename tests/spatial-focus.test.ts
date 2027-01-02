@@ -176,7 +176,7 @@ it.each(["current", "map", "all"])("restores %s through a text-only hidden revis
   expect(s.inspect("map")).toEqual({ status: "visible", scroll: 40 });
   expect(restore({ action: "restore", target })).toEqual({ kind: "reject" });
   s.gaze([map]);
-  for (const kind of ["yes", "no", "command", {action:"hide",target:"map"}, {action:"expand",target:"map"}, {action:"compact",target:"map"}] as const) {
+  for (const kind of ["yes", "no", "command", {action:"expand",target:"map"}, {action:"compact",target:"map"}] as const) {
     const action = s.listen();
     s.present("map", 4, "another");
     expect(action(kind)).toEqual({ kind: "reject" });
@@ -233,4 +233,37 @@ it("rejects a restore begun during a repeated two-finger camera contact, then ac
   expect(s.inspect("map")?.status).toBe("hidden");
   expect(s.contacts(0)).toBeUndefined();
   expect(s.listen()({action:"restore",target:"map"})).toEqual({kind:"visibility",action:"restore",ids:["map"]});
+});
+
+it.each(["current","map","all"])("hides %s through only a live same-identity text repaint",target=>{
+  const s=setup();
+  s.scroll(20,100);
+  const hide=s.listen();
+  s.present("map",3,"live-text");
+  s.present("journal",2);
+  expect(hide({action:"hide",target})).toEqual({
+    kind:"visibility",action:"hide",ids:target==="all"?["journal","map"]:["map"]
+  });
+  expect(s.inspect("map")).toEqual({status:"hidden",scroll:20});
+  expect(hide({action:"hide",target})).toEqual({kind:"reject"});
+});
+
+it("rejects a hide after actual focus, visibility, captured pointer, gesture or newer-listener changes",()=>{
+  for(const change of [
+    (s:ReturnType<typeof setup>)=>s.gaze([journal]),
+    (s:ReturnType<typeof setup>)=>s.hide("journal"),
+    (s:ReturnType<typeof setup>)=>s.present("new",1),
+    (s:ReturnType<typeof setup>)=>{s.close("map");s.present("map",3);},
+    (s:ReturnType<typeof setup>)=>{s.contacts(2);s.contacts(0);},
+    (s:ReturnType<typeof setup>)=>{s.contacts(1);s.contacts(0);},
+    (s:ReturnType<typeof setup>)=>s.cancel(),
+    (s:ReturnType<typeof setup>)=>s.listen(),
+  ]){
+    const s=setup(),hide=s.listen();change(s);
+    expect(hide({action:"hide",target:"map"})).toEqual({kind:"reject"});
+    expect(s.inspect("map")?.status).not.toBe("hidden");
+  }
+  const held=setup();held.contacts(1);const hide=held.listen();held.present("map",3);
+  expect(hide({action:"hide",target:"map"})).toEqual({kind:"reject"});
+  expect(held.inspect("map")?.status).not.toBe("hidden");
 });
