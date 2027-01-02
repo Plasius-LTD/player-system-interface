@@ -11,6 +11,20 @@ All notable changes to this project will be documented in this file.
   - (placeholder)
 
 - **Fixed**
+  - (placeholder)
+
+- **Security**
+  - (placeholder)
+
+## [1.8.2] - 2027-01-02
+
+- **Added**
+  - (placeholder)
+
+- **Changed**
+  - (placeholder)
+
+- **Fixed**
   - Apply the same presentation-only visibility ticket to explicit named/current/all hide commands so live text repaint cannot cancel them, while actual owner/focus/input/visibility changes still invalidate and all actions/answers/size proposals stay strict.
 
 - **Security**
@@ -446,3 +460,4 @@ All notable changes to this project will be documented in this file.
 [1.7.0]: https://github.com/Plasius-LTD/player-system-interface/releases/tag/v1.7.0
 [1.8.0]: https://github.com/Plasius-LTD/player-system-interface/releases/tag/v1.8.0
 [1.8.1]: https://github.com/Plasius-LTD/player-system-interface/releases/tag/v1.8.1
+[1.8.2]: https://github.com/Plasius-LTD/player-system-interface/releases/tag/v1.8.2
