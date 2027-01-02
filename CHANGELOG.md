@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 ## Unreleased
 
 - **Added**
-  - (placeholder)
+  - Opt-in bounded, passive critical companion world cue with measured fixed physical geometry, safe full-world-pane fallback, scene occlusion and retained semantic text (#69).
 
 - **Changed**
   - (placeholder)

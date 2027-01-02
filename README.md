@@ -44,6 +44,22 @@ use the standard folio. See the
 [companion presentation ADR](docs/adrs/adr-0006-companion-presentation.md)
 for the renderer handoff and host responsibilities.
 
+### Passive native-world companion critical cue
+
+`createCompanionCriticalCue()` optionally projects an existing admitted companion
+critical episode into bounded text geometry, an explicit current world anchor,
+fixed physical metres, scene depth and no input capture. Use the exported
+`companionCriticalCueStyle.fontSize` in the synchronous text-measurement port.
+The static original blue-glass palette retains readable contrast over bright
+or dark scenes and has no motion. Keep the complete assertive semantic text
+available (and deduplicate by the stable episode) even when geometry is
+occluded. The caller maps the cue to its own renderer-valid stable panel ID
+and monotonic image revision; the semantic episode ID is not a native texture
+ID. An unfit/long cue returns `requires-full-pane`: present its complete text in
+the existing in-world pane, never silently truncate or create screen-space UI.
+No new rollout capability, renderer/voice dependency or action authorization.
+See [design](docs/design/companion-critical-world-cue.md), [ADR](docs/adrs/adr-0010-companion-critical-cue.md), and the [native visual fixture](tests/fixtures/critical-cue-native/README.md).
+
 ### Measured speech bubbles (since1.2.0)
 
 The optional `speech-bubbles` entry adds actual bounded text wrapping and tight

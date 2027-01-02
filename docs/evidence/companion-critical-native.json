@@ -1,0 +1,437 @@
+{
+  "inputs": {
+    "../../../src/companion-critical-cue.ts": "6dac55f606923a777289f2419b9a3c833fe49f55597106cbafcfa5886a3a7e7c",
+    "../../../src/companion.ts": "cb526988439d28694cacce94e34ff4e784e15978ad96fb4d2ad99b2577a06174",
+    "../../../src/speech-bubbles.ts": "b75706bb09921814423ce91fd31b62da9b415ad0e9febf3997e2ccfe9f5ce1f8",
+    "../../../src/spatial-focus.ts": "568aacc8748fec9f0b2540beacad5295079eb3fdb76750c2d74c69c401540cc6",
+    "../../../src/index.ts": "83fe59d59c9b8faf7f5dfaea6512c93a9b37994978ab1cb48c383773b2d01e99",
+    "scene.mjs": "c817c615b91bd86f866b9413b3d2ee8e053006f92616ad163f34b868c6bc912b",
+    "capture.mjs": "3bd6883473e2018c276cf59437400b1122c88225fd0110f89a999449c9f518dc",
+    "package-lock.json": "f6917241fc94b631a9b07bceb30ac797a4a5c31afbbf59ebd502840a618d67d8",
+    "index.html": "5c79ba244a0d8ac7e1081f359bbaa0849cad45d8535283ca9a01f19832ff99f6"
+  },
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "isFallbackAdapter": false
+  },
+  "projection": {
+    "episodeId": "river-rising-1",
+    "revision": 1,
+    "anchor": [
+      -0.64,
+      1.36,
+      -2.2
+    ],
+    "anchorUv": [
+      0.5,
+      1
+    ],
+    "size": [
+      1.026190476190476,
+      0.319047619047619
+    ],
+    "depth": "scene",
+    "interaction": "none",
+    "motion": "static",
+    "layout": {
+      "lines": [
+        "River rising. Move to higher",
+        "ground."
+      ],
+      "width": 431,
+      "height": 116,
+      "radius": 12,
+      "tailTipY": 134
+    },
+    "style": {
+      "paper": "#071B35",
+      "paperOpacity": 0.84,
+      "ink": "#F5FBFF",
+      "edge": "#73E5FF",
+      "accent": "#FFE19C",
+      "strokeWidth": 2,
+      "paddingX": 20,
+      "paddingY": 16,
+      "lineHeight": 42,
+      "fontSize": 32
+    },
+    "accessible": {
+      "episodeId": "river-rising-1",
+      "message": "River rising. Move to higher ground.",
+      "liveRegion": "assertive",
+      "focus": "preserve"
+    }
+  },
+  "rows": [
+    {
+      "name": "01-near",
+      "receipt": {
+        "backend": "webgpu-raster",
+        "available": true,
+        "submittedFrames": 2,
+        "vertexCount": 150,
+        "shadowMapSize": 2048,
+        "samples": 4,
+        "width": 900,
+        "height": 600,
+        "worldPanels": {
+          "active": 2,
+          "textureBytes": 632296,
+          "uploads": 2
+        }
+      },
+      "camera": {
+        "eye": [
+          0,
+          1.55,
+          0.65
+        ],
+        "target": [
+          0,
+          1.55,
+          -2.2
+        ],
+        "fov": 54
+      },
+      "blocker": false,
+      "visibleCue": true,
+      "focus": "quest",
+      "acknowledged": 0,
+      "owners": [],
+      "cueAnchor": [
+        -0.64,
+        1.36,
+        -2.2
+      ],
+      "cueSize": [
+        1.026190476190476,
+        0.319047619047619
+      ],
+      "accessible": "River rising. Move to higher ground.",
+      "aria": "assertive",
+      "activeElement": true,
+      "changed": {
+        "count": 11780,
+        "x0": 212,
+        "y0": 274,
+        "x1": 422,
+        "y1": 339,
+        "width": 211,
+        "height": 66
+      },
+      "onlyNativePixels": true,
+      "pngSha256": "bd1fa160fb9e571c8fb0606dbebbfc9c87b1ddd9cdcfe61a986875663c6f0e3d"
+    },
+    {
+      "name": "02-far",
+      "receipt": {
+        "backend": "webgpu-raster",
+        "available": true,
+        "submittedFrames": 5,
+        "vertexCount": 150,
+        "shadowMapSize": 2048,
+        "samples": 4,
+        "width": 900,
+        "height": 600,
+        "worldPanels": {
+          "active": 2,
+          "textureBytes": 632296,
+          "uploads": 3
+        }
+      },
+      "camera": {
+        "eye": [
+          0,
+          1.55,
+          3.8
+        ],
+        "target": [
+          0,
+          1.55,
+          -2.2
+        ],
+        "fov": 54
+      },
+      "blocker": false,
+      "visibleCue": true,
+      "focus": "quest",
+      "acknowledged": 0,
+      "owners": [],
+      "cueAnchor": [
+        -0.64,
+        1.36,
+        -2.2
+      ],
+      "cueSize": [
+        1.026190476190476,
+        0.319047619047619
+      ],
+      "accessible": "River rising. Move to higher ground.",
+      "aria": "assertive",
+      "activeElement": true,
+      "changed": {
+        "count": 2599,
+        "x0": 337,
+        "y0": 288,
+        "x1": 436,
+        "y1": 318,
+        "width": 100,
+        "height": 31
+      },
+      "onlyNativePixels": true,
+      "pngSha256": "40054f466f8b39b3f5e5dea29291c1e5e01078d93f1a40ed75534c9b9df728cb"
+    },
+    {
+      "name": "03-keyboard-quest",
+      "receipt": {
+        "backend": "webgpu-raster",
+        "available": true,
+        "submittedFrames": 9,
+        "vertexCount": 150,
+        "shadowMapSize": 2048,
+        "samples": 4,
+        "width": 900,
+        "height": 600,
+        "worldPanels": {
+          "active": 2,
+          "textureBytes": 632296,
+          "uploads": 4
+        }
+      },
+      "camera": {
+        "eye": [
+          0,
+          1.55,
+          0.65
+        ],
+        "target": [
+          0,
+          1.55,
+          -2.2
+        ],
+        "fov": 54
+      },
+      "blocker": false,
+      "visibleCue": true,
+      "focus": "quest",
+      "acknowledged": 1,
+      "owners": [],
+      "cueAnchor": [
+        -0.64,
+        1.36,
+        -2.2
+      ],
+      "cueSize": [
+        1.026190476190476,
+        0.319047619047619
+      ],
+      "accessible": "River rising. Move to higher ground.",
+      "aria": "assertive",
+      "activeElement": true,
+      "changed": {
+        "count": 11780,
+        "x0": 212,
+        "y0": 274,
+        "x1": 422,
+        "y1": 339,
+        "width": 211,
+        "height": 66
+      },
+      "onlyNativePixels": true,
+      "pngSha256": "bd1fa160fb9e571c8fb0606dbebbfc9c87b1ddd9cdcfe61a986875663c6f0e3d"
+    },
+    {
+      "name": "04-gesture-camera",
+      "receipt": {
+        "backend": "webgpu-raster",
+        "available": true,
+        "submittedFrames": 12,
+        "vertexCount": 150,
+        "shadowMapSize": 2048,
+        "samples": 4,
+        "width": 900,
+        "height": 600,
+        "worldPanels": {
+          "active": 2,
+          "textureBytes": 632296,
+          "uploads": 5
+        }
+      },
+      "camera": {
+        "eye": [
+          0.96,
+          1.55,
+          0.65
+        ],
+        "target": [
+          0,
+          1.55,
+          -2.2
+        ],
+        "fov": 54
+      },
+      "blocker": false,
+      "visibleCue": true,
+      "acknowledged": 1,
+      "owners": [
+        "panel",
+        "camera",
+        "cancel",
+        null
+      ],
+      "cueAnchor": [
+        -0.64,
+        1.36,
+        -2.2
+      ],
+      "cueSize": [
+        1.026190476190476,
+        0.319047619047619
+      ],
+      "accessible": "River rising. Move to higher ground.",
+      "aria": "assertive",
+      "activeElement": true,
+      "changed": {
+        "count": 9345,
+        "x0": 245,
+        "y0": 277,
+        "x1": 432,
+        "y1": 334,
+        "width": 188,
+        "height": 58
+      },
+      "onlyNativePixels": true,
+      "pngSha256": "5c2afc0c8e149f82dfdbbdf52afe44b26fb837a553c1613329701d1c7e819b98"
+    },
+    {
+      "name": "05-occluded",
+      "receipt": {
+        "backend": "webgpu-raster",
+        "available": true,
+        "submittedFrames": 15,
+        "vertexCount": 186,
+        "shadowMapSize": 2048,
+        "samples": 4,
+        "width": 900,
+        "height": 600,
+        "worldPanels": {
+          "active": 2,
+          "textureBytes": 632296,
+          "uploads": 6
+        }
+      },
+      "camera": {
+        "eye": [
+          0,
+          1.55,
+          0.65
+        ],
+        "target": [
+          0,
+          1.55,
+          -2.2
+        ],
+        "fov": 54
+      },
+      "blocker": true,
+      "visibleCue": true,
+      "acknowledged": 1,
+      "owners": [
+        "panel",
+        "camera",
+        "cancel",
+        null
+      ],
+      "cueAnchor": [
+        -0.64,
+        1.36,
+        -2.2
+      ],
+      "cueSize": [
+        1.026190476190476,
+        0.319047619047619
+      ],
+      "accessible": "River rising. Move to higher ground.",
+      "aria": "assertive",
+      "activeElement": true,
+      "changed": {
+        "count": 0,
+        "x0": 900,
+        "y0": 600,
+        "x1": -1,
+        "y1": -1,
+        "width": 0,
+        "height": 0
+      },
+      "onlyNativePixels": true,
+      "pngSha256": "cdebc22e51fdd2892f80bb02e9f982826a1a9c1e96051b082cf5c07b0e514441"
+    },
+    {
+      "name": "06-occlusion-control",
+      "receipt": {
+        "backend": "webgpu-raster",
+        "available": true,
+        "submittedFrames": 18,
+        "vertexCount": 186,
+        "shadowMapSize": 2048,
+        "samples": 4,
+        "width": 900,
+        "height": 600,
+        "worldPanels": {
+          "active": 1,
+          "textureBytes": 401280,
+          "uploads": 7
+        }
+      },
+      "camera": {
+        "eye": [
+          0,
+          1.55,
+          0.65
+        ],
+        "target": [
+          0,
+          1.55,
+          -2.2
+        ],
+        "fov": 54
+      },
+      "blocker": true,
+      "visibleCue": false,
+      "acknowledged": 1,
+      "owners": [
+        "panel",
+        "camera",
+        "cancel",
+        null
+      ],
+      "cueAnchor": [
+        -0.64,
+        1.36,
+        -2.2
+      ],
+      "cueSize": [
+        1.026190476190476,
+        0.319047619047619
+      ],
+      "accessible": "River rising. Move to higher ground.",
+      "aria": "assertive",
+      "activeElement": true,
+      "changed": {
+        "count": 0,
+        "x0": 900,
+        "y0": 600,
+        "x1": -1,
+        "y1": -1,
+        "width": 0,
+        "height": 0
+      },
+      "onlyNativePixels": true,
+      "pngSha256": "cdebc22e51fdd2892f80bb02e9f982826a1a9c1e96051b082cf5c07b0e514441"
+    }
+  ],
+  "builtSha256": "259b6da4ffc2cd4d6a45dcbf22b2f55bfeb770810bdc6af23f47a20705fd72e8",
+  "externalRequests": 0,
+  "errors": []
+}
