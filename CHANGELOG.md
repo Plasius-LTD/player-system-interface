@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 ## Unreleased
 
 - **Added**
-  - (placeholder)
+  - Exact named pane expansion proposal from an onset-bound reviewed System voice command, with visible target revision and no implicit focus or layout mutation (#86).
 
 - **Changed**
   - (placeholder)

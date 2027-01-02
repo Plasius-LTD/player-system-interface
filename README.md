@@ -324,11 +324,12 @@ Call `const resolve = session.listen()` **before** transcription. Pass one alrea
 
 `createSpatialVoiceVocabulary([{ id, aliases }])` captures exact host-reviewed
 panel labels. `parseSpatialVoiceIntent(vocabulary, checkedText, recipient)`
-proposes only bounded explicit navigation/visibility or exact yes/no. Host
+proposes only bounded explicit navigation/visibility/named expansion or exact yes/no. Host
 recipient must be the literal trusted `system` route; NPC speech remains
 `not-system` and ambiguous/unresolved cannot be relabelled from transcript
 words, even a System-looking phrase. The reviewed grammar supports short
 open/show/bring-up requests, hide/restore named/current/all and show-current/all;
+`expand <named panel>` is distinct from opening, and "expand" is reserved in aliases.
 panel aliases remain explicit data. Negation, compounds, questions and unsupported
 confirmation paraphrases fail closed. Exact legacy System leave commands remain
 leave proposals, not an inferred hidden panel.
@@ -339,7 +340,12 @@ Call the returned one-shot function once with final checked text and the host's
 recipient decision. The existing focus ticket rejects stale/ambiguous/camera
 ownership, and yes/no requires an actual current focused decision. Named opening
 produces navigation with captured world/panel focus; hide/restore follows the
-existing local visibility resolver. Hosts still validate current content access,
+existing local visibility resolver. An expansion is a non-mutating
+`{kind: 'expansion', id, revision}` proposal for one already-presented,
+non-hidden named pane only. It cannot select or resize another pane, open a
+hidden pane, or substitute current/all for the target. Revalidate that exact
+native presented revision before expanding the one pane; touch may use the
+same host expansion path. Hosts still validate current content access,
 recipient, focus/decision revision and any resulting action; this is not an
-STT/Analyst, permission or confirmation grant. No default behavior changes.
+STT/Analyst, permission or confirmation grant. No automatic layout or input behavior changes.
 See [ADR 0011](docs/adrs/adr-0011-explicit-focused-spatial-voice.md).
