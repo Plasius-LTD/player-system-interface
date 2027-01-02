@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 ## Unreleased
 
 - **Added**
+  - (placeholder)
+
+- **Changed**
+  - (placeholder)
+
+- **Fixed**
+  - (placeholder)
+
+- **Security**
+  - (placeholder)
+
+## [1.7.0] - 2027-01-02
+
+- **Added**
   - Exact named pane expansion proposal from an onset-bound reviewed System voice command, with visible target revision and no implicit focus or layout mutation (#86).
 
 - **Changed**
@@ -401,3 +415,4 @@ All notable changes to this project will be documented in this file.
 [1.4.0]: https://github.com/Plasius-LTD/player-system-interface/releases/tag/v1.4.0
 [1.5.0]: https://github.com/Plasius-LTD/player-system-interface/releases/tag/v1.5.0
 [1.6.0]: https://github.com/Plasius-LTD/player-system-interface/releases/tag/v1.6.0
+[1.7.0]: https://github.com/Plasius-LTD/player-system-interface/releases/tag/v1.7.0
