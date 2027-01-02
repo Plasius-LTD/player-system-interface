@@ -40,18 +40,18 @@ export function createSpatialFocus(reach: number) {
   let focus: string | undefined, last: string | undefined;
   let ambiguous = false,
     generation = 0,
-    restoreGeneration = 0;
-  // Restore only changes visibility of already-known surface identities. A
+    visibilityGeneration = 0;
+  // Hide and restore only change visibility of already-known surface identities. A
   // live text/decision repaint is not a new identity or visibility change.
   // Every other captured intent still uses the strict content generation.
-  const invalidate = () => { generation++; restoreGeneration++; };
+  const invalidate = () => { generation++; visibilityGeneration++; };
   let owner: "camera" | "panel" | "cancel" | "world" | undefined;
   let captured: Surface | undefined;
   function release(entry?: Surface) {
     if (entry && captured === entry) {
       captured = undefined;
       owner = "cancel";
-      restoreGeneration++;
+      visibilityGeneration++;
     }
   }
   function shift(next?: string, tie = false) {
@@ -156,7 +156,7 @@ export function createSpatialFocus(reach: number) {
     contacts(count: number) {
       if (count !== 1) captured = undefined;
       if (count === 0) {
-        if (owner) restoreGeneration++;
+        if (owner) visibilityGeneration++;
         return (owner = undefined);
       }
       if (count === 2) {
@@ -168,7 +168,7 @@ export function createSpatialFocus(reach: number) {
         return (owner = "cancel");
       }
       if (!owner) {
-        restoreGeneration++;
+        visibilityGeneration++;
         if (focus) captured = surfaces.get(focus);
       }
       return (owner ??= ambiguous ? "cancel" : focus ? "panel" : "world");
@@ -179,12 +179,12 @@ export function createSpatialFocus(reach: number) {
       invalidate();
     },
     listen() {
-      const ticket = ++generation, restoreTicket = ++restoreGeneration;
+      const ticket = ++generation, visibilityTicket = ++visibilityGeneration;
       const id = focus;
       const blocked = ambiguous || owner === "camera" || owner === "cancel";
       return (kind: SpatialCommand): SpatialProposal => {
-        const restoring = typeof kind === "object" && kind !== null && kind.action === "restore";
-        if (blocked || (restoring ? restoreTicket !== restoreGeneration : ticket !== generation)) return { kind: "reject" };
+        const visibilityOnly = typeof kind === "object" && kind !== null && (kind.action === "restore" || kind.action === "hide");
+        if (blocked || (visibilityOnly ? visibilityTicket !== visibilityGeneration : ticket !== generation)) return { kind: "reject" };
         invalidate();
         if (kind && typeof kind === "object") {
           if (kind.action === "expand" || kind.action === "compact") {

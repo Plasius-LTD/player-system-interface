@@ -11,6 +11,7 @@ All notable changes to this project will be documented in this file.
   - (placeholder)
 
 - **Fixed**
+  - Apply the same presentation-only visibility ticket to explicit named/current/all hide commands so live text repaint cannot cancel them, while actual owner/focus/input/visibility changes still invalidate and all actions/answers/size proposals stay strict.
   - Preserve fresh explicit pane restoration through text-only repaint of existing surface identities without relaxing the stale boundaries for actual focus, visibility, gesture, membership, or other captured commands.
 
 - **Security**
